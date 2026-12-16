@@ -1,0 +1,323 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Entraîne-toi avec moi</title>
+<script>
+/* LES SÉANCES. Pour en ajouter une : la coller en premier. Les deux premières s'affichent en haut (aujourd'hui, hier).
+   type : "push", "pull", "legs" ou "upper" ; la plus récente de chaque type s'ouvre depuis « Ou choisis ta séance ».
+   Exercice : [nom, séries × répétitions, précision, charge]. Repos : en secondes. */
+const SEANCES = [
+  {
+    date: "2026-12-16",
+    type: "upper",
+    titre: "Épaules et bras",
+    intro: "Mercredi 16 décembre. Le programme : une heure, plus les étirements. Une séance légère, la veille du basket.",
+    but: "Mon objectif : 14 kg aux élévations latérales, sur les trois séries.",
+    toi: "Toi, garde 3 répétitions en réserve partout. Rien à l'échec.",
+    blocs: [
+      { nom: "Échauffement", info: "8 min", exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Mobilité des chevilles, genou au mur", "8 par côté"],
+        ["Élévations latérales légères", "1 × 15", "", "Prévu : 6 kg"] ] },
+      { nom: "Élévations latérales", info: "3 séries, 12 min", repos: [60], exos: [
+        ["Élévations latérales, haltères", "3 × 12", "12 kg si la troisième pèse", "Prévu : 14 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Superset", info: "3 tours, 13 min", repos: [75], exos: [
+        ["Développé incliné à 45°, haltères", "8", "", "Prévu : 30 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"] ] },
+      { nom: "Circuit bras et abdos", info: "3 tours, 14 min", repos: [45], exos: [
+        ["Curl incliné", "10", "", "Prévu : 14 kg"],
+        ["Extension au-dessus de la tête, haltère", "10", "", "Prévu : 20 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "S'il reste du temps", info: "2 tours, 8 min, facultatif", repos: [60], exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "12"] ] },
+      { nom: "Étirements", info: "12 min, à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Le dernier geste de la séance"] ] }
+    ]
+  },
+  {
+    date: "2026-12-15",
+    type: "legs",
+    titre: "Jambes",
+    intro: "Mardi 15 décembre. Le programme : une heure, plus 15 min d'étirements. Ce que j'ai changé en route est marqué « fait ».",
+    but: "Mon objectif : 2 × 4 au squat à 105 kg, identiques et rapides.",
+    toi: "Toi, garde 2 répétitions en réserve partout. Rien à l'échec.",
+    blocs: [
+      { nom: "Échauffement", info: "10 min", exos: [
+        ["Rouleau : quadriceps, fessiers, dorsaux", "2 min"],
+        ["Mobilité des chevilles, genou au mur", "10 par côté"],
+        ["Montée en charge au squat", "10, 5, 3, 1", "", "À vide, puis 60, 80 et 95 kg"] ] },
+      { nom: "Squat", info: "19 min", repos: [45, 180], exos: [
+        ["Séries lourdes", "2 × 4", "Prévu : 105 kg", "Fait : 3 × 4 à 105 kg"],
+        ["Séries de volume", "2 × 6", "Prévu : 92,5 kg", "Fait : 2 × 6 à 90 kg"],
+        ["Sauts", "3", "45 s après chaque série, réception douce"] ] },
+      { nom: "Triset", info: "2 tours, 12 min", repos: [75], exos: [
+        ["Soulevé de terre roumain", "8", "Prévu : 85 kg", "Fait : 80 kg"],
+        ["Presse", "12", "Bassin collé au dossier", "Prévu : 140 kg"],
+        ["Mollets à la presse", "20", "", "Prévu : 140 kg"] ] },
+      { nom: "Circuit", info: "2 tours, 10 min", repos: [60], exos: [
+        ["Leg curl", "10", "", "Prévu : 50 kg"],
+        ["Leg extension", "12"],
+        ["Abdos du bas", ""] ] },
+      { nom: "S'il reste du temps", info: "9 min, facultatif", exos: [
+        ["Élévations latérales à la poulie", "3 × 15"] ] },
+      { nom: "Étirements", info: "15 min, à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Le dernier geste de la séance"] ] }
+    ]
+  },
+  {
+    date: "2026-12-14",
+    type: "pull",
+    titre: "Dos et biceps",
+    intro: "Ma dernière séance pull, le lundi 14 décembre. Une heure, plus 15 min d'étirements.",
+    but: "Mon objectif : 7 tractions à 15 kg, deux fois.",
+    toi: "Toi, prends un poids qui te laisse 1 à 2 répétitions en réserve.",
+    blocs: [
+      { nom: "Échauffement", info: "12 min", exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Tractions scapulaires", "1 × 8"],
+        ["Montée en charge aux tractions", "5, 3, 2", "", "À vide, puis 7,5 et 12,5 kg"] ] },
+      { nom: "Tractions lestées", info: "5 séries, 18 min", repos: [180, 120], exos: [
+        ["Séries lourdes", "2 × 5 à 7", "", "Prévu : 15 kg"],
+        ["Séries de volume", "3 × 8", "", "Prévu : 5 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit", info: "3 tours, 13 min", repos: [75], exos: [
+        ["Tirage vertical", "10 à 12", "", "Prévu : 65 kg"],
+        ["Rowing, poitrine appuyée", "10", "Tiens 1 s en fin de mouvement", "Prévu : 52,5 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "Triset", info: "3 tours, 12 min", repos: [60], exos: [
+        ["Curl incliné", "8 à 10", "Descends en 2 s", "Prévu : 14 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"],
+        ["Élévations latérales, haltères", "12 à 15", "La dernière à l'échec, proprement", "Prévu : 12 kg"] ] },
+      { nom: "Étirements", info: "15 min, à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, dorsaux", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Le dernier geste de la séance"] ] }
+    ]
+  },
+  {
+    date: "2026-12-10",
+    type: "push",
+    titre: "Pecs, épaules et triceps",
+    intro: "Ma dernière séance push, le jeudi 10 décembre. Une heure, plus les étirements.",
+    but: "Mon objectif : 34 kg au développé incliné, sur les trois séries de 8.",
+    toi: "Toi, garde 1 à 2 répétitions en réserve au développé couché.",
+    blocs: [
+      { nom: "Échauffement", info: "8 min", exos: [
+        ["Écartés à l'élastique", "2 × 15"],
+        ["Élévations latérales légères", "1 × 15", "Tiens 2 s en haut", "Prévu : 6 kg"],
+        ["Montée en charge au développé couché", "10, 5, 3, 2, 1", "", "À vide, puis 50, 60, 70 et 80 kg"] ] },
+      { nom: "Développé couché", info: "4 séries, 22 min", repos: [180], exos: [
+        ["Séries lourdes", "2 × 5", "85 kg si le 80 pèse à l'échauffement", "Prévu : 90 kg"],
+        ["Séries de volume", "2 × 8", "Descente contrôlée", "Prévu : 80 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit pecs et épaules", info: "3 tours, 13 min", repos: [60], exos: [
+        ["Développé incliné à 45°, haltères", "8", "Descends en 3 s", "Prévu : 34 kg"],
+        ["Élévations latérales, haltères", "15", "Zéro élan. La dernière en dégressive", "Prévu : 14 kg"],
+        ["Abdos du bas", ""] ] },
+      { nom: "Circuit triceps", info: "3 tours, 12 min", repos: [45], exos: [
+        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg"],
+        ["Extension au-dessus de la tête, poulie", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg"],
+        ["Abdos du bas", ""] ] },
+      { nom: "S'il reste du temps", info: "2 tours, 10 min, facultatif", exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
+      { nom: "Étirements", info: "10 min, à ne pas sauter", exos: [
+        ["Pecs, épaules, triceps", "30 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Le dernier geste de la séance"] ] }
+    ]
+  }
+];
+/* LES VIDÉOS. Par exercice : [identifiant YouTube, chaîne, seconde de départ, étiquette]. */
+const RP="Renaissance Periodization",
+  SQUAT=[["i7J5h7BJ07g",RP]], COUCHE=[["gMgvBspQ9lk",RP]], TRACTION=[["WfJKP8HO2NQ","Kiwi Tim Strength Coach"]], LATERALE=[["OuG1smZTsQQ",RP]],
+  MOLLETS=["iIQx2Cx2NoQ","Garrett McLaughlin",4,"Mollets"], HANCHES=["_HrlhENbT0w","E3 Rehab Exercise Library",0,"Hanches"];
+const VIDEOS = {
+  "Squat": SQUAT, "Montée en charge au squat": SQUAT,
+  "Développé couché": COUCHE, "Montée en charge au développé couché": COUCHE,
+  "Tractions lestées": TRACTION, "Montée en charge aux tractions": TRACTION,
+  "Élévations latérales légères": LATERALE, "Élévations latérales, haltères": LATERALE,
+  "Écartés à l'élastique": [["MnDpmNYUjbc","Functional Bodybuilding"]],
+  "Rotations externes": [["UyBb2-bP0CU","E3 Rehab Exercise Library"]],
+  "Mobilité des chevilles, genou au mur": [["Y48sAE4m2Uc","Peak Physio"]],
+  "Tractions scapulaires": [["pE8PJsWEV7k","Functional Bodybuilding"]],
+  "Face pull léger": [["-MODnZdnmAQ",RP]],
+  "Développé incliné à 45°, haltères": [["5CECBjd7HLQ",RP]],
+  "Oiseau": [["34gVHrkaiz0",RP]],
+  "Curl incliné": [["aTYlqC_JacQ",RP]],
+  "Extension au-dessus de la tête, haltère": [["4--u52sHZPs","Functional Bodybuilding"]],
+  "Extension au-dessus de la tête, poulie": [["kqidUIf1eJE",RP]],
+  "Élévations latérales à la poulie": [["Z5FA9aq3L6A","PureGym"]],
+  "Triceps à la poulie, corde": [["-xa-6cQaZKY",RP]],
+  "Dips lestés": [["UZ_kEpmACZ4","Rogue Fitness"]],
+  "Tirage vertical": [["EUIri47Epcg",RP]],
+  "Rowing, poitrine appuyée": [["_FrrYQxA6kc",RP]],
+  "Sauts": [["BRfxI2Es2lE","PureGym"]],
+  "Soulevé de terre roumain": [["zU-f6DMCdAI","PureGym"]],
+  "Presse": [["yZmx_Ac3880",RP]],
+  "Mollets à la presse": [["KxEYX_cuesM",RP]],
+  "Leg curl": [["Orxowest56U",RP]],
+  "Leg extension": [["m0FOpMEgero",RP]],
+  "Open book": [["EHZJns1bXPM","The Active Life"]],
+  "Suspension à la barre": [["0Bx_Ap7-EwU","OPEX Fitness"]],
+  "Rouleau : quadriceps, fessiers, dorsaux": [["cv57kA6rktc","Runner's World",3,"Quadriceps"],["9shh6t5UFwk","Verdure Sports Massage",0,"Fessiers"],["tZBYwdRVz8c","Verdure Sports Massage",0,"Dorsaux"]],
+  "Ischios, quadriceps, fessiers": [["F0-NWILvl_g","Orillia Sports Medicine",5,"Ischios"],["R7g1POiEoZs","E3 Rehab Exercise Library",0,"Quadriceps"],["1o7awuDGzag","Atomic Athlete",0,"Fessiers"]],
+  "Mollets, hanches, bandelette": [MOLLETS,HANCHES,["cf3hapBV-Nc","Medbridge",0,"Bandelette"]],
+  "Mollets, hanches, dorsaux": [MOLLETS,HANCHES,["vciicbDxUME","Hockey Training",0,"Dorsaux"]],
+  "Pecs, épaules, triceps": [["OHtz3C0v9lM","Rehab My Patient",0,"Pecs"],["h_5_0zAzU5Y","Your House Fitness",0,"Épaules"],["zzvDO56B0HE","Sportsinjuryclinic.net",3,"Triceps"]]
+};
+/* L'ANGLAIS. Une phrase absente d'ici s'affiche en français. Les charges, « par côté » et les durées se traduisent seules. */
+const EN = {
+  "Épaules et bras": "Shoulders and arms", "Jambes": "Legs",
+  "Mercredi 16 décembre. Le programme : une heure, plus les étirements. Une séance légère, la veille du basket.": "Wednesday, December 16. The plan: one hour, plus stretching. A light one, the day before basketball.",
+  "Mon objectif : 14 kg aux élévations latérales, sur les trois séries.": "My goal: 14 kg lateral raises, all three sets.",
+  "Toi, garde 3 répétitions en réserve partout. Rien à l'échec.": "You: keep 3 reps in reserve on everything. Nothing to failure.",
+  "Mardi 15 décembre. Le programme : une heure, plus 15 min d'étirements. Ce que j'ai changé en route est marqué « fait ».": "Tuesday, December 15. The plan: one hour, plus 15 min of stretching. What I changed along the way is marked “done”.",
+  "Mon objectif : 2 × 4 au squat à 105 kg, identiques et rapides.": "My goal: 2 × 4 squats at 105 kg, identical and fast.",
+  "Toi, garde 2 répétitions en réserve partout. Rien à l'échec.": "You: keep 2 reps in reserve on everything. Nothing to failure.",
+  "Échauffement": "Warm-up", "Élévations latérales": "Lateral raises", "Superset": "Superset", "Circuit bras et abdos": "Arms and abs circuit", "S'il reste du temps": "If there's time left", "Étirements": "Stretching", "Squat": "Squat", "Triset": "Triset", "Circuit": "Circuit",
+  "3 séries, 12 min": "3 sets, 12 min", "3 tours, 13 min": "3 rounds, 13 min", "3 tours, 14 min": "3 rounds, 14 min", "2 tours, 8 min, facultatif": "2 rounds, 8 min, optional", "12 min, à ne pas sauter": "12 min, don't skip it", "15 min, à ne pas sauter": "15 min, don't skip it", "2 tours, 12 min": "2 rounds, 12 min", "2 tours, 10 min": "2 rounds, 10 min", "9 min, facultatif": "9 min, optional",
+  "Écartés à l'élastique": "Band pull-aparts", "Rotations externes": "External rotations", "Mobilité des chevilles, genou au mur": "Ankle mobility, knee to wall", "Élévations latérales légères": "Light lateral raises", "Élévations latérales, haltères": "Dumbbell lateral raises", "12 kg si la troisième pèse": "12 kg if the third set feels heavy", "Face pull léger": "Light face pulls", "Pendant les repos": "During rest periods",
+  "Développé incliné à 45°, haltères": "45° incline dumbbell press", "Oiseau": "Rear delt fly", "Curl incliné": "Incline curl", "Extension au-dessus de la tête, haltère": "Overhead dumbbell extension", "Abdos du haut": "Upper abs", "Abdos du bas": "Lower abs", "Élévations latérales à la poulie": "Cable lateral raises", "Triceps à la poulie, corde": "Rope triceps pushdown",
+  "Ischios, quadriceps, fessiers": "Hamstrings, quads, glutes", "Mollets, hanches, bandelette": "Calves, hips, IT band", "Open book": "Open book", "Suspension à la barre": "Dead hang", "Le dernier geste de la séance": "The last thing I do",
+  "Rouleau : quadriceps, fessiers, dorsaux": "Foam roller: quads, glutes, lats", "Montée en charge au squat": "Squat ramp-up", "À vide, puis 60, 80 et 95 kg": "Empty bar, then 60, 80 and 95 kg", "Séries lourdes": "Heavy sets", "Séries de volume": "Volume sets", "Sauts": "Jumps", "45 s après chaque série, réception douce": "45 s after each set, soft landing",
+  "Soulevé de terre roumain": "Romanian deadlift", "Presse": "Leg press", "Bassin collé au dossier": "Hips flat against the pad", "Mollets à la presse": "Leg press calf raises", "Leg curl": "Leg curl", "Leg extension": "Leg extension",
+  "Dos et biceps": "Back and biceps", "Pecs, épaules et triceps": "Chest, shoulders and triceps",
+  "Ma dernière séance pull, le lundi 14 décembre. Une heure, plus 15 min d'étirements.": "My last pull session, Monday, December 14. One hour, plus 15 min of stretching.",
+  "Mon objectif : 7 tractions à 15 kg, deux fois.": "My goal: 7 pull-ups with 15 kg added, twice.", "Toi, prends un poids qui te laisse 1 à 2 répétitions en réserve.": "You: pick a weight that leaves you 1 to 2 reps in reserve.",
+  "Ma dernière séance push, le jeudi 10 décembre. Une heure, plus les étirements.": "My last push session, Thursday, December 10. One hour, plus stretching.",
+  "Mon objectif : 34 kg au développé incliné, sur les trois séries de 8.": "My goal: 34 kg on the incline press, all three sets of 8.", "Toi, garde 1 à 2 répétitions en réserve au développé couché.": "You: keep 1 to 2 reps in reserve on the bench press.",
+  "Tractions scapulaires": "Scapular pull-ups", "Montée en charge aux tractions": "Pull-up ramp-up", "À vide, puis 7,5 et 12,5 kg": "Bodyweight, then 7.5 and 12.5 kg", "Tractions lestées": "Weighted pull-ups", "5 séries, 18 min": "5 sets, 18 min", "3 tours, 12 min": "3 rounds, 12 min",
+  "Tirage vertical": "Lat pulldown", "Rowing, poitrine appuyée": "Chest-supported row", "Tiens 1 s en fin de mouvement": "Hold 1 s at the end", "Descends en 2 s": "2 s on the way down", "Descends en 3 s": "3 s on the way down", "La dernière à l'échec, proprement": "Last set to clean failure", "Mollets, hanches, dorsaux": "Calves, hips, lats",
+  "Tiens 2 s en haut": "Hold 2 s at the top", "Montée en charge au développé couché": "Bench press ramp-up", "À vide, puis 50, 60, 70 et 80 kg": "Empty bar, then 50, 60, 70 and 80 kg", "Développé couché": "Bench press", "4 séries, 22 min": "4 sets, 22 min", "85 kg si le 80 pèse à l'échauffement": "85 kg if 80 feels heavy in the warm-up", "Descente contrôlée": "Controlled on the way down",
+  "Circuit pecs et épaules": "Chest and shoulders circuit", "Circuit triceps": "Triceps circuit", "Zéro élan. La dernière en dégressive": "No swinging. Last one as a drop set", "Dips lestés": "Weighted dips", "Buste penché, coudes serrés": "Lean forward, elbows tucked", "Extension au-dessus de la tête, poulie": "Overhead cable extension", "2 tours, 10 min, facultatif": "2 rounds, 10 min, optional", "10 min, à ne pas sauter": "10 min, don't skip it", "Pecs, épaules, triceps": "Chest, shoulders, triceps",
+  "Ou choisis ta séance": "Or pick your workout", "Pecs, triceps": "Chest, triceps", "Dos, biceps": "Back, biceps", "Cuisses, fessiers": "Quads, glutes", "Épaules, bras": "Shoulders, arms",
+  "Touche un exercice pour voir le mouvement.": "Tap an exercise to see the movement.", "Vidéo": "Video",
+  "Ischios": "Hamstrings", "Quadriceps": "Quads", "Fessiers": "Glutes", "Mollets": "Calves", "Hanches": "Hips", "Bandelette": "IT band", "Dorsaux": "Lats", "Pecs": "Chest", "Épaules": "Shoulders",
+  "Copier la séance": "Copy the workout", "Copié": "Copied", "Enregistrer (.md)": "Save (.md)",
+  "Entraîne-toi avec moi": "Train with me", "Ma séance du jour, avec mes charges et mes temps de pause.": "My workout of the day, with my weights and my rest times.", "Voir mes séances": "See my workouts", "Avant": "Before", "La séance": "The workout", "Après": "After", "Avant la salle": "Before the gym", "Bientôt : comment je me prépare avant de partir.": "Coming soon: how I get ready before I leave.", "Après la salle": "After the gym", "Bientôt : ce que je fais une fois la séance finie.": "Coming soon: what I do once the workout is done.", "Repos": "Rest", "Arrêter": "Stop", "C'est reparti": "Go again", "Aujourd'hui": "Today", "Hier": "Yesterday"
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{--bg:#0e0f0e;--card:#181a19;--soft:#1e2120;--line:#2b2f2d;--ink:#f1f1ee;--mut:#a5aaa6;--acc:#e58f7c;--acct:#eda393;--disp:"Newsreader",serif;--r:18px;--rb:999px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+.w{max-width:620px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);font-weight:370;letter-spacing:-.025em}
+h1{font-size:min(9.6vw,60px);line-height:1.05;white-space:nowrap}:lang(en) h1{font-size:min(13.8vw,88px)}
+h2{font-size:42px;line-height:1.05}
+h3{font-size:26px;line-height:1.2;letter-spacing:-.015em}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{position:relative;min-height:min(100dvh,860px);display:flex;align-items:flex-end;background:#0b0b0a url(miroir.jpg) 50% 34%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,var(--bg) 88%);z-index:1}
+.hero .w{width:100%;padding-bottom:40px;position:relative;z-index:1}
+.lg{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px;z-index:1;display:flex;background:rgba(14,15,14,.6);border-radius:var(--rb);padding:3px}.lg button{min-width:44px;padding:9px 12px;border-radius:var(--rb);font-weight:600;font-size:14px;color:#d4d2cc}.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero p{margin:14px 0 24px;max-width:30ch;font-size:17px;color:#d4d2cc}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:var(--rb);transition:transform .15s}.btn:active,.t:active{transform:scale(.97)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--soft);border-radius:var(--rb);padding:4px}
+.tabs button{padding:11px 4px;border-radius:var(--rb);color:var(--mut);font-weight:600;font-size:15px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.jours{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.jours button{text-align:left;padding:13px 16px;border-radius:var(--r);border:1.5px solid var(--line);color:var(--mut);font-size:14px;line-height:1.4}.jours b{display:block;font-size:16px;font-weight:600}
+.types{margin-top:10px}.ou{margin-top:22px;color:var(--mut);font-size:15px}
+.jours button[aria-pressed=true]{border-color:var(--acc);background:var(--card)}.jours button[aria-pressed=true] b{color:var(--ink)}
+.sh{padding:30px 0 8px}.sh p{color:var(--mut);margin-top:10px}
+.but{margin-top:18px;padding:16px 18px;background:var(--soft);border-radius:var(--r)}.but b{display:block;margin-bottom:2px;font-weight:600}.but span{color:var(--mut);font-size:15px}
+.bloc{padding:30px 0 4px}.bloc .i{color:var(--mut);font-size:15px;margin:2px 0 12px}
+.bloc ul{list-style:none;background:var(--card);border-radius:var(--r);padding:6px 18px}.bloc li{padding:13px 0}.bloc li+li{border-top:1px solid var(--line)}
+.l{display:flex;width:100%;justify-content:space-between;gap:16px;align-items:baseline}.l b{font-weight:600}.c{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.s{color:var(--mut);font-size:14px;margin-top:2px}.m{white-space:nowrap;margin-left:auto}
+.v{display:block;width:calc(100% + 36px);margin:-13px -18px;padding:13px 18px;text-align:left}.v .s{display:flex}.v .av{display:block}
+.fl{white-space:nowrap}.fl::after{content:"";display:inline-block;margin-left:9px;border:5px solid transparent;border-left:8px solid var(--acc);border-right:0;transition:transform .15s}.v[aria-expanded=true] .fl::after{transform:rotate(90deg)}
+.vid{padding:14px 0 4px}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.vid p{margin-top:8px;font-size:13px;color:var(--mut)}.vid a{text-underline-offset:3px}
+.vc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.vc button{border:1.5px solid var(--line);border-radius:var(--rb);padding:10px 15px;font-size:14px;font-weight:600;color:var(--mut)}.vc button[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.r{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.t{border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);transition:transform .15s}
+.pan{padding-top:26px}.pan p{color:var(--mut);margin-top:12px;font-size:17px}
+#min{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:var(--bg);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;visibility:hidden;transform:translateY(110%);transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s}#min.on{visibility:visible;transform:none}
+#min strong{font-size:30px;font-variant-numeric:tabular-nums;font-weight:600}#min button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ex button{border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:11px 18px;border-radius:var(--rb);transition:transform .15s}.ex button:active{transform:scale(.97)}
+.q{margin:34px 0 30px;padding:24px 20px;background:var(--card);border-radius:24px}.q h2{font-size:34px}.q>p{color:var(--mut);margin-top:8px}.q label,.q legend{display:block;font-weight:600;font-size:15px;margin:20px 0 8px}.q fieldset{border:0;padding-top:20px}.q legend{margin:0 0 8px;padding:0}
+.q input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}.q input::placeholder{color:#8b908c}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ch button{padding:13px 4px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;font-size:15px;color:var(--mut)}.ch button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--soft)}
+.q .btn{width:100%;margin-top:24px;text-align:center}.q small{display:block;margin-top:14px;color:var(--mut);font-size:13px}.av{color:var(--acct);font-size:15px;font-weight:600;margin-top:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:800px){.hero{background-size:auto 190%;background-position:50% 44%}}
+</style></head><body>
+<header class="hero"><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>Ma séance du jour, avec mes charges et mes temps de pause.</p><a class="btn" href="#s" data-t>Voir mes séances</a></div></header>
+<nav id="s"><div class="w"><div class="tabs" role="tablist"><button role="tab" data-t data-k="avant" aria-selected="false">Avant</button><button role="tab" data-t data-k="seance" aria-selected="true">La séance</button><button role="tab" data-t data-k="apres" aria-selected="false">Après</button></div></div></nav>
+<main class="w">
+<div data-p="avant" class="pan" hidden><h2 data-t>Avant la salle</h2><p data-t>Bientôt : comment je me prépare avant de partir.</p></div>
+<div data-p="seance"><div class="jours" id="jours"></div><p class="ou" data-t>Ou choisis ta séance</p><div class="jours types" id="types"></div><div id="seance"></div></div>
+<div data-p="apres" class="pan" hidden><h2 data-t>Après la salle</h2><p data-t>Bientôt : ce que je fais une fois la séance finie.</p></div>
+</main>
+<div id="min" role="timer"><span data-t>Repos</span><strong>0:00</strong><button data-t>Arrêter</button></div>
+<script>
+const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);
+
+// La langue : ?lang=en ou ?lang=fr dans le lien, sinon celle du téléphone
+let lang=new URLSearchParams(location.search).get('lang')||(navigator.language.startsWith('fr')?'fr':'en');
+const L=s=>lang!=='en'?s:EN[s]??s.replace('Prévu : ','Planned: ').replace('Fait : ','Done: ').replace(' par côté',' per side').replace(' séries',' sets').replace(' à ',s.startsWith('Fait')?' at ':' to ').replace(/(\d),(\d)/,'$1.$2');
+
+// Onglets Avant, La séance, Après
+$('.tabs button').forEach(b=>b.onclick=()=>{$('[data-p]').forEach(e=>e.hidden=e.dataset.p!==b.dataset.k);$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));id('s').scrollIntoView()});
+
+// Le jour : « Aujourd'hui », « Hier », sinon la date
+function jour(d){const n=new Date(),j=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d+'T00:00'))/864e5);
+  if(j===0)return L("Aujourd'hui");if(j===1)return L('Hier');const t=new Date(d+'T00:00').toLocaleDateString(lang==='en'?'en-US':'fr-FR',{weekday:'long',day:'numeric'});return t[0].toUpperCase()+t.slice(1)}
+const moi=null,aToi=()=>'';
+const repos=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60:'');
+const exo=([n,c='',s='',m=''],nb)=>{const t=aToi(n,s,m),k=VIDEOS[n]?n:/^Séries/.test(n)&&VIDEOS[nb]?nb:'',
+  d=`<span class="l"><b>${k?L(n).replace(/\S+$/,'<span class="fl">$&</span>'):L(n)}</b><span class="c">${L(c)}</span></span>${s||m?`<span class="l s"><span>${L(s)}</span><span class="m">${L(m)}</span></span>`:''}${t?`<span class="av">${L('À toi')} : ${t}</span>`:''}`;
+  return`<li>${k?`<button class="v" data-v="${k}" aria-expanded="false">${d}</button>`:d}</li>`};
+// La vidéo d'un exercice : elle ne se charge qu'au toucher, une seule ouverte à la fois
+function video(li,k,i=0){const v=VIDEOS[k],[y,ch,t=0]=v[i];let p=li.querySelector('.vid');if(!p){p=document.createElement('div');p.className='vid';li.append(p)}
+  p.innerHTML=`${v.length>1?`<div class="vc">${v.map((x,j)=>`<button data-j="${j}" aria-pressed="${j===i}">${L(x[3])}</button>`).join('')}</div>`:''}<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&mute=1&loop=1&playlist=${y}&playsinline=1&rel=0${t?'&start='+t:''}" title="${L('Vidéo')} : ${L(v[i][3]||k)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>${L('Vidéo')} : <a href="https://www.youtube.com/watch?v=${y}" target="_blank" rel="noopener">${ch}</a></p>`}
+function ouvre(b){const deja=b.getAttribute('aria-expanded')==='true';$('#seance .vid').forEach(x=>x.remove());$('#seance .v').forEach(x=>x.setAttribute('aria-expanded',false));
+  if(!deja){b.setAttribute('aria-expanded',true);video(b.parentNode,b.dataset.v)}}
+// Dans un bloc en « 3 tours », chaque exercice affiche « 3 × 15 » (ou « 3 séries » sans répétitions notées)
+const tours=(b,[n,c='',...x])=>{const t=b.info.match(/^(\d) tours/);return[n,!t||c.includes('×')?c:c?t[1]+' × '+c:t[1]+' séries',...x]};
+const bloc=b=>{if(moi)moi.tractions=b.nom==='Tractions lestées';return`<section class="bloc"><h3>${L(b.nom)}</h3><p class="i">${L(b.info)}</p><ul>${b.exos.map(e=>exo(tours(b,e),b.nom)).join('')}</ul>${b.repos?`<div class="r">${b.repos.map(s=>`<button class="t" data-s="${s}">${L('Repos')} ${repos(s)}</button>`).join('')}</div>`:''}</section>`};
+const liste=SEANCES.slice(0,2),TYPES=[['push','Push','Pecs, triceps'],['pull','Pull','Dos, biceps'],['legs','Legs','Cuisses, fessiers'],['upper','Upper','Épaules, bras']];
+const carte=(y,t,x,sous)=>`<button data-i="${SEANCES.indexOf(y)}" aria-pressed="${y===x}"><b>${t}</b>${L(sous)}</button>`;
+let vue=0;
+function montre(i){vue=i;const x=SEANCES[i];
+  id('jours').innerHTML=liste.map(y=>carte(y,jour(y.date),x,y.titre)).join('');
+  id('types').innerHTML=TYPES.map(([k,n,d])=>carte(SEANCES.find(y=>y.type===k),n,x,d)).join('');
+  id('seance').innerHTML=`<div class="sh"><h2>${L(x.titre)}</h2><p>${L(x.intro)}</p><div class="but"><b>${L(x.but)}</b><span>${L(x.toi)}</span></div><div class="ex"><button data-e="copie">${L('Copier la séance')}</button><button data-e="md">${L('Enregistrer (.md)')}</button></div><p>${L('Touche un exercice pour voir le mouvement.')}</p></div>`+x.blocs.map(bloc).join('')}
+id('jours').onclick=id('types').onclick=e=>{const b=e.target.closest('button');if(b)montre(+b.dataset.i)};
+$('[data-t]').forEach(e=>e.dataset.t=e.textContent);
+function langue(l){lang=l;document.documentElement.lang=l;document.title=L('Entraîne-toi avec moi');
+  id('h').textContent=L('Entraîne-toi avec moi');
+  $('[data-t]').forEach(e=>e.textContent=L(e.dataset.t));$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));montre(vue)}
+$('.lg button').forEach(b=>b.onclick=()=>langue(b.dataset.l));
+langue(lang==='en'?'en':'fr');
+
+// La séance en texte : presse-papiers ou fichier .md
+function texte(){const x=SEANCES[vue];return[`# ${L(x.titre)}`,L(x.intro),`**${L(x.but)}**`,L(x.toi),...x.blocs.map(b=>{if(moi)moi.tractions=b.nom==='Tractions lestées';
+  return[`## ${L(b.nom)} (${L(b.info)})`,'',...b.exos.map(e=>{const[n,c,s='',m='']=tours(b,e),t=aToi(n,s,m);return`- ${L(n)}${c?' : '+L(c):''}${[s,m].filter(Boolean).map(y=>', '+L(y)).join('')}${t?`, **${L('À toi')} : ${t}**`:''}`}),...(b.repos?['',`${L('Repos')} : ${b.repos.map(repos).join(', ')}`]:[])].join('\n')}),...(location.protocol==='https:'?[location.origin+location.pathname]:[])].join('\n\n')+'\n'}
+async function copie(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+async function exporte(b){const t=texte();if(b.dataset.e==='copie'){await copie(t);b.textContent=L('Copié');setTimeout(()=>b.textContent=L('Copier la séance'),2000);return}
+  const f=new File([t],(lang==='en'?'workout_':'seance_')+SEANCES[vue].date+'.md',{type:'text/markdown'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+// Minuteur de repos
+let fin,tic,cache;const m=id('min'),o=m.querySelector('strong');
+function stop(){clearInterval(tic);clearTimeout(cache);m.classList.remove('on')}
+function tick(){const r=Math.max(0,Math.ceil((fin-Date.now())/1000));o.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+  if(!r){clearInterval(tic);o.textContent=L("C'est reparti");if(navigator.vibrate)navigator.vibrate(300);cache=setTimeout(stop,2500)}}
+id('seance').onclick=e=>{const x=e.target.closest('[data-e]');if(x)return exporte(x);const v=e.target.closest('.v');if(v)return ouvre(v);const j=e.target.closest('[data-j]');if(j)return video(j.closest('li'),j.closest('li').querySelector('.v').dataset.v,+j.dataset.j);const b=e.target.closest('.t');if(!b)return;stop();fin=Date.now()+b.dataset.s*1000;m.classList.add('on');tick();tic=setInterval(tick,250)};
+m.querySelector('button').onclick=stop;
+</script></body></html>
