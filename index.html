@@ -277,9 +277,9 @@ nav{padding:12px 0}
 </style></head><body>
 <header class="hero"><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>Je te montre ce que je fais à la salle, avec mes charges et mes temps de repos.</p><a class="btn" href="#s" data-t>Voir mes séances</a></div></header>
 <section class="w" id="a" hidden><form class="q" novalidate><h2 data-t>Laisse ton e-mail et accède à mes séances</h2><p data-t>C'est gratuit. Si tu me donnes ton poids et ton niveau, j'adapte mes charges pour toi. Sinon, tu vois les miennes.</p>
+<div id="cm"><label for="mail" data-t>Ton e-mail</label><input id="mail" type="email" autocomplete="email" required></div>
 <label for="kg"><span data-t>Ton poids (kg)</span> <i data-t>facultatif</i></label><input id="kg" type="number" inputmode="decimal" min="35" max="200" placeholder="75">
 <fieldset data-q="niv"><legend><span data-t>Ton niveau</span> <i data-t>facultatif</i></legend><div class="ch"><button type="button" data-t aria-pressed="false">Débutant</button><button type="button" data-t aria-pressed="false">Régulier</button><button type="button" data-t aria-pressed="false">Avancé</button></div></fieldset>
-<div id="cm"><label for="mail" data-t>Ton e-mail</label><input id="mail" type="email" autocomplete="email" required></div>
 <p class="er" id="er" role="alert" hidden></p>
 <button class="btn" data-t>Voir les séances</button><small id="mention" data-t>Je t'envoie mes séances par e-mail. Tu te désinscris en un clic. Ton poids et ton niveau restent sur ton téléphone.</small></form></section>
 <nav id="s"><div class="w"><div class="tabs" role="tablist"><button role="tab" data-t data-k="avant" aria-selected="false">Avant</button><button role="tab" data-t data-k="seance" aria-selected="true">La séance</button><button role="tab" data-t data-k="apres" aria-selected="false">Après</button></div></div></nav>
