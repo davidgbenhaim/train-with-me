@@ -203,6 +203,13 @@ const EN = {
   "Touche un exercice pour voir le mouvement.": "Tap an exercise to see the movement.", "Vidéo": "Video",
   "Ischios": "Hamstrings", "Quadriceps": "Quads", "Fessiers": "Glutes", "Mollets": "Calves", "Hanches": "Hips", "Bandelette": "IT band", "Dorsaux": "Lats", "Pecs": "Chest", "Épaules": "Shoulders",
   "Copier la séance": "Copy the workout", "Copié": "Copied", "Enregistrer (.md)": "Save (.md)",
+  "Ma séance, à ton niveau": "My workout, at your level", "Quatre séances complètes, avec les vidéos des mouvements. Donne ton poids et ton niveau, et mes charges deviennent les tiennes.": "Four full workouts, with a video for the movements. Give me your weight and your level, and my weights become yours.",
+  "facultatif": "optional", "Ton poids (kg)": "Your weight (kg)", "Ton niveau": "Your level", "Je débute": "Beginner", "Régulier": "Regular", "Avancé": "Advanced", "Ton énergie du jour": "Your energy today", "À plat": "Tired", "Normal": "Normal", "En forme": "Great",
+  "Ton email": "Your email", "Voir les séances": "See the workouts", "À toi": "For you", "poids du corps": "bodyweight", "avec assistance": "assisted", "Changer mes réponses": "Change my answers",
+  "En donnant ton email, tu acceptes de recevoir mes emails. Tu te désinscris quand tu veux. Ton poids et ton niveau restent sur ton téléphone.": "By giving your email, you agree to get my emails. Unsubscribe anytime. Your weight and level stay on your phone.",
+  "Version de démonstration : ton email n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.": "Demo version: your email is neither sent nor saved. Your weight and level stay on your phone.",
+  "Un poids entre 35 et 200 kg, ou rien.": "A weight between 35 and 200 kg, or nothing.", "Il me faut un email valide pour ouvrir les séances.": "I need a valid email to open the workouts.", "Ça n'a pas marché. Réessaie dans un instant.": "That didn't work. Try again in a moment.",
+  "Les charges « À toi » sont un point de départ, pas une consigne. Si la première série est trop dure, baisse. Au moindre doute, demande à un coach.": "The “For you” weights are a starting point, not a rule. If the first set is too hard, go lighter. When in doubt, ask a coach.",
   "Entraîne-toi avec moi": "Train with me", "Ma séance du jour, avec mes charges et mes temps de pause.": "My workout of the day, with my weights and my rest times.", "Voir mes séances": "See my workouts", "Avant": "Before", "La séance": "The workout", "Après": "After", "Avant la salle": "Before the gym", "Bientôt : comment je me prépare avant de partir.": "Coming soon: how I get ready before I leave.", "Après la salle": "After the gym", "Bientôt : ce que je fais une fois la séance finie.": "Coming soon: what I do once the workout is done.", "Repos": "Rest", "Arrêter": "Stop", "C'est reparti": "Go again", "Aujourd'hui": "Today", "Hier": "Yesterday"
 };
 </script>
@@ -247,11 +254,22 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
 #min{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:var(--bg);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;visibility:hidden;transform:translateY(110%);transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s}#min.on{visibility:visible;transform:none}
 #min strong{font-size:30px;font-variant-numeric:tabular-nums;font-weight:600}#min button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ex button{border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:11px 18px;border-radius:var(--rb);transition:transform .15s}.ex button:active{transform:scale(.97)}
+.q{margin:34px 0 30px;padding:24px 20px;background:var(--card);border-radius:24px}.q h2{font-size:29px}.q>p{color:var(--mut);margin-top:8px}.q label,.q legend{display:block;font-weight:600;font-size:15px;margin:20px 0 8px}.q fieldset{border:0;margin-top:22px}.q legend{margin:0 0 8px;padding:0}
+.q i{font-style:normal;font-weight:400;color:var(--mut)}.er{color:var(--acct)!important;font-weight:600;font-size:15px;margin-top:14px!important}.re{margin-top:14px;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:8px 0}.q input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}.q input::placeholder{color:#8b908c}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ch button{padding:13px 4px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;font-size:15px;color:var(--mut)}.ch button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--soft)}
+.q .btn{width:100%;margin-top:24px;text-align:center}.q small{display:block;margin-top:14px;color:var(--mut);font-size:13px}.av{color:var(--acct);font-size:15px;font-weight:600;margin-top:3px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:800px){.hero{background-size:auto 190%;background-position:50% 44%}}
 </style></head><body>
 <header class="hero"><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>Ma séance du jour, avec mes charges et mes temps de pause.</p><a class="btn" href="#s" data-t>Voir mes séances</a></div></header>
+<section class="w" id="a" hidden><form class="q" novalidate><h2 data-t>Ma séance, à ton niveau</h2><p data-t>Quatre séances complètes, avec les vidéos des mouvements. Donne ton poids et ton niveau, et mes charges deviennent les tiennes.</p>
+<label for="kg"><span data-t>Ton poids (kg)</span> <i data-t>facultatif</i></label><input id="kg" type="number" inputmode="decimal" min="35" max="200" placeholder="75">
+<fieldset data-q="niv"><legend><span data-t>Ton niveau</span> <i data-t>facultatif</i></legend><div class="ch"><button type="button" data-t aria-pressed="false">Je débute</button><button type="button" data-t aria-pressed="false">Régulier</button><button type="button" data-t aria-pressed="false">Avancé</button></div></fieldset>
+<fieldset data-q="forme"><legend><span data-t>Ton énergie du jour</span> <i data-t>facultatif</i></legend><div class="ch"><button type="button" data-t aria-pressed="false">À plat</button><button type="button" data-t aria-pressed="false">Normal</button><button type="button" data-t aria-pressed="false">En forme</button></div></fieldset>
+<div id="cm"><label for="mail" data-t>Ton email</label><input id="mail" type="email" autocomplete="email" required></div>
+<p class="er" id="er" role="alert" hidden></p>
+<button class="btn" data-t>Voir les séances</button><small id="mention" data-t>En donnant ton email, tu acceptes de recevoir mes emails. Tu te désinscris quand tu veux. Ton poids et ton niveau restent sur ton téléphone.</small></form></section>
 <nav id="s"><div class="w"><div class="tabs" role="tablist"><button role="tab" data-t data-k="avant" aria-selected="false">Avant</button><button role="tab" data-t data-k="seance" aria-selected="true">La séance</button><button role="tab" data-t data-k="apres" aria-selected="false">Après</button></div></div></nav>
 <main class="w">
 <div data-p="avant" class="pan" hidden><h2 data-t>Avant la salle</h2><p data-t>Bientôt : comment je me prépare avant de partir.</p></div>
@@ -260,6 +278,7 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
 </main>
 <div id="min" role="timer"><span data-t>Repos</span><strong>0:00</strong><button data-t>Arrêter</button></div>
 <script>
+const KIT='',HUB=false,DEMO=new URLSearchParams(location.search).has('mur');
 const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);
 
 // La langue : ?lang=en ou ?lang=fr dans le lien, sinon celle du téléphone
@@ -272,7 +291,13 @@ $('.tabs button').forEach(b=>b.onclick=()=>{$('[data-p]').forEach(e=>e.hidden=e.
 // Le jour : « Aujourd'hui », « Hier », sinon la date
 function jour(d){const n=new Date(),j=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d+'T00:00'))/864e5);
   if(j===0)return L("Aujourd'hui");if(j===1)return L('Hier');const t=new Date(d+'T00:00').toLocaleDateString(lang==='en'?'en-US':'fr-FR',{weekday:'long',day:'numeric'});return t[0].toUpperCase()+t.slice(1)}
-const moi=null,aToi=()=>'';
+/* Mes charges adaptées, si la personne donne son poids ET son niveau. Coefficients provisoires, sans source.
+   Au-dessus de mon poids, la charge monte moins vite que le poids (puissance 2/3). */
+const REF=79,NIV=[.4,.65,.9],FORME=[.85,1,1.05];let moi=null;
+function aToi(n,...x){if(!moi)return'';const k=x.join(' ').match(/Prévu : ([\d,]+) kg/);if(!k)return'';
+  const r=moi.kg/REF,c=(r>1?r**(2/3):r)*NIV[moi.niv]*FORME[moi.forme]*k[1].replace(',','.'),pas=c<20?1:2.5;
+  if(/Dips lestés/.test(n)||(/Séries/.test(n)&&moi.tractions))return moi.niv<2?L(moi.niv?'poids du corps':'avec assistance'):'≈ '+Math.max(1,Math.round(c))+' kg';
+  return'≈ '+String(Math.max(1,Math.round(c/pas)*pas)).replace('.',lang==='en'?'.':',')+' kg'}
 const repos=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60:'');
 const exo=([n,c='',s='',m=''],nb)=>{const t=aToi(n,s,m),k=VIDEOS[n]?n:/^Séries/.test(n)&&VIDEOS[nb]?nb:'',
   d=`<span class="l"><b>${k?L(n).replace(/\S+$/,'<span class="fl">$&</span>'):L(n)}</b><span class="c">${L(c)}</span></span>${s||m?`<span class="l s"><span>${L(s)}</span><span class="m">${L(m)}</span></span>`:''}${t?`<span class="av">${L('À toi')} : ${t}</span>`:''}`;
@@ -291,8 +316,9 @@ let vue=0;
 function montre(i){vue=i;const x=SEANCES[i];
   id('jours').innerHTML=liste.map(y=>carte(y,jour(y.date),x,y.titre)).join('');
   id('types').innerHTML=TYPES.map(([k,n,d])=>carte(SEANCES.find(y=>y.type===k),n,x,d)).join('');
-  id('seance').innerHTML=`<div class="sh"><h2>${L(x.titre)}</h2><p>${L(x.intro)}</p><div class="but"><b>${L(x.but)}</b><span>${L(x.toi)}</span></div><div class="ex"><button data-e="copie">${L('Copier la séance')}</button><button data-e="md">${L('Enregistrer (.md)')}</button></div><p>${L('Touche un exercice pour voir le mouvement.')}</p></div>`+x.blocs.map(bloc).join('')}
+  id('seance').innerHTML=`<div class="sh"><h2>${L(x.titre)}</h2><p>${L(x.intro)}</p><div class="but"><b>${L(x.but)}</b><span>${L(x.toi)}</span></div><div class="ex"><button data-e="copie">${L('Copier la séance')}</button><button data-e="md">${L('Enregistrer (.md)')}</button></div><p>${L('Touche un exercice pour voir le mouvement.')}</p>${moi?`<p>${L('Les charges « À toi » sont un point de départ, pas une consigne. Si la première série est trop dure, baisse. Au moindre doute, demande à un coach.')}</p>`:''}<button class="re">${L('Changer mes réponses')}</button></div>`+x.blocs.map(bloc).join('')}
 id('jours').onclick=id('types').onclick=e=>{const b=e.target.closest('button');if(b)montre(+b.dataset.i)};
+if(!KIT&&!HUB)id('mention').textContent="Version de démonstration : ton email n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.";
 $('[data-t]').forEach(e=>e.dataset.t=e.textContent);
 function langue(l){lang=l;document.documentElement.lang=l;document.title=L('Entraîne-toi avec moi');
   id('h').textContent=L('Entraîne-toi avec moi');
@@ -308,6 +334,26 @@ async function exporte(b){const t=texte();if(b.dataset.e==='copie'){await copie(
   const f=new File([t],(lang==='en'?'workout_':'seance_')+SEANCES[vue].date+'.md',{type:'text/markdown'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+// Le questionnaire
+// Sans formulaire Kit : démonstration, l'email n'est ni envoyé ni gardé
+{const A=id('a'),S=id('s'),M=document.querySelector('main'),F=document.querySelector('.q'),er=id('er');let vu=null;
+  if(!DEMO)try{vu=JSON.parse(localStorage.getItem('twm'))}catch{}
+  const affiche=(form,va)=>{A.hidden=!form;S.hidden=M.hidden=form;document.querySelector('.hero .btn').href=form?'#a':'#s';if(va)(form?A:S).scrollIntoView()};
+  const choix=q=>[...document.querySelectorAll(`[data-q=${q}] button`)].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  const adapte=r=>{moi=r&&r.kg&&r.niv>=0?{kg:r.kg,niv:r.niv,forme:r.forme<0?1:r.forme}:null;id('cm').hidden=true;montre(vue)};
+  const erreur=(t,c)=>{er.textContent=L(t);er.hidden=false;c?.focus()};
+  $('.ch button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b&&!on))});
+  id('seance').addEventListener('click',e=>{if(e.target.closest('.re'))affiche(true,true)});
+  F.onsubmit=async e=>{e.preventDefault();er.hidden=true;const kg=+id('kg').value.replace(',','.'),mail=id('mail'),B=F.querySelector('.btn');
+    if(id('kg').value&&!(kg>=35&&kg<=200))return erreur('Un poids entre 35 et 200 kg, ou rien.',id('kg'));
+    if(!vu&&!(mail.value=mail.value.trim(),mail.checkValidity()))return erreur('Il me faut un email valide pour ouvrir les séances.',mail);
+    if(!vu&&(KIT||HUB)){B.disabled=true;try{const r=await fetch(`https://app.kit.com/forms/${KIT}/subscriptions`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify(KIT?{email_address:mail.value}:{email:mail.value,quand:new Date().toISOString(),langue:lang})}),d=await r.json();
+      if(KIT?d.status!=='success':!d.ok)throw 0}catch{B.disabled=false;return erreur("Ça n'a pas marché. Réessaie dans un instant.")}B.disabled=false}
+    vu={kg,niv:choix('niv'),forme:choix('forme')};try{localStorage.setItem('twm',JSON.stringify({kg:vu.kg,niv:vu.niv,forme:-1}))}catch{}
+    adapte(vu);affiche(false,true)};
+  if(vu)adapte(vu);affiche(!vu)}
 
 // Minuteur de repos
 let fin,tic,cache;const m=id('min'),o=m.querySelector('strong');
