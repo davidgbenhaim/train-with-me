@@ -6,6 +6,37 @@
    min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
 const SEANCES = [
   {
+    date: "2026-12-21",
+    type: "push",
+    titre: "Pecs, épaules et triceps",
+    but: "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.",
+    blocs: [
+      { nom: "Échauffement", min: 8, exos: [
+        ["Écartés à l'élastique", "2 × 15"],
+        ["Élévations latérales légères", "1 × 15", "Tiens 2 s en haut", "Prévu : 6 kg"],
+        ["Montée en charge au développé couché", "10, 5, 3, 2, 1", "", "À vide, puis 50, 60, 70 et 80 kg"] ] },
+      { nom: "Développé couché", n: "4 séries", min: 20, repos: [180], exos: [
+        ["Séries lourdes", "2 × 5", "85 kg si le 80 pèse à l'échauffement", "Prévu : 90 kg"],
+        ["Séries de volume", "2 × 8", "Descente contrôlée", "Prévu : 80 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit pecs et épaules", n: "3 tours", min: 13, repos: [60], exos: [
+        ["Développé incliné à 45°, haltères", "8", "Descends en 3 s", "Prévu : 34 kg"],
+        ["Élévations latérales, haltères", "15", "Zéro élan. La dernière en dégressive", "Prévu : 14 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "Circuit triceps", n: "3 tours", min: 11, repos: [45], exos: [
+        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg"],
+        ["Extension au-dessus de la tête, poulie", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 7, facultatif: true, exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
+      { nom: "Étirements", min: 8, note: "à ne pas sauter", exos: [
+        ["Pecs, épaules, triceps", "30 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
     date: "2026-12-16",
     type: "upper",
     titre: "Épaules et bras",
@@ -97,37 +128,6 @@ const SEANCES = [
         ["Open book", "8 par côté"],
         ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
     ]
-  },
-  {
-    date: "2026-12-10",
-    type: "push",
-    titre: "Pecs, épaules et triceps",
-    but: "tenir 34 kg au développé incliné sur les trois séries de 8.",
-    blocs: [
-      { nom: "Échauffement", min: 8, exos: [
-        ["Écartés à l'élastique", "2 × 15"],
-        ["Élévations latérales légères", "1 × 15", "Tiens 2 s en haut", "Prévu : 6 kg"],
-        ["Montée en charge au développé couché", "10, 5, 3, 2, 1", "", "À vide, puis 50, 60, 70 et 80 kg"] ] },
-      { nom: "Développé couché", n: "4 séries", min: 22, repos: [180], exos: [
-        ["Séries lourdes", "2 × 5", "85 kg si le 80 pèse à l'échauffement", "Prévu : 90 kg"],
-        ["Séries de volume", "2 × 8", "Descente contrôlée", "Prévu : 80 kg"],
-        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
-      { nom: "Circuit pecs et épaules", n: "3 tours", min: 13, repos: [60], exos: [
-        ["Développé incliné à 45°, haltères", "8", "Descends en 3 s", "Prévu : 34 kg"],
-        ["Élévations latérales, haltères", "15", "Zéro élan. La dernière en dégressive", "Prévu : 14 kg"],
-        ["Abdos du bas", ""] ] },
-      { nom: "Circuit triceps", n: "3 tours", min: 12, repos: [45], exos: [
-        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg"],
-        ["Extension au-dessus de la tête, poulie", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg"],
-        ["Abdos du bas", ""] ] },
-      { nom: "S'il reste du temps", n: "2 tours", min: 10, facultatif: true, exos: [
-        ["Élévations latérales à la poulie", "15"],
-        ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
-      { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
-        ["Pecs, épaules, triceps", "30 s"],
-        ["Open book", "8 par côté"],
-        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
-    ]
   }
 ];
 /* LES JOURS SANS SALLE, réécrit par le même script : « basket » ou « repos ». Le samedi, c'est repos sans rien écrire. */
@@ -214,7 +214,8 @@ const EN = {
   "Mon visage, après la douche": "My face, after the shower", "Je sèche bien mon visage, puis je fais mon skincare. Un soir par semaine, je mets le L63 de Typology, 3 ou 4 gouttes.": "I dry my face well, then do my skincare. One night a week I use Typology's L63, 3 or 4 drops.",
   "Voir chez Nutripure": "See it at Nutripure", "Voir chez Typology": "See it at Typology", "Le reste arrive bientôt.": "The rest is coming soon.",
   "les trois séries à 30 kg au développé incliné.": "all three sets at 30 kg on the incline press.", "Fait : 14, 14 et 12 kg": "Done: 14, 14 and 12 kg",
-  "Aujourd'hui, basket.": "Basketball today.", "Aujourd'hui, repos.": "Rest day today.", "Voilà mes dernières séances.": "Here are my latest workouts.", "Je ne l'ai pas fait cette fois.": "I skipped this one."
+  "Aujourd'hui, basket.": "Basketball today.", "Aujourd'hui, repos.": "Rest day today.", "Voilà mes dernières séances.": "Here are my latest workouts.", "Je ne l'ai pas fait cette fois.": "I skipped this one.",
+  "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 11 days away from it."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Instrument+Sans:wght@400..700&display=swap">
