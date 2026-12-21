@@ -189,6 +189,8 @@ const EN = {
   "facultatif": "optional", "Ton poids (kg)": "Your weight (kg)", "Ton niveau": "Your level",  "Régulier": "Regular", "Avancé": "Advanced", "Ton énergie": "Your energy", "À plat": "Tired", "Normal": "Normal", "En forme": "Great",
   "Ton e-mail": "Your email", "Voir les séances": "See the workouts", "Pour toi": "For you", "poids du corps": "bodyweight", "avec assistance": "assisted",  
   "Version de démonstration : ton e-mail n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.": "Demo version: your email is neither sent nor saved. Your weight and level stay on your phone.", 
+  "J'ai jamais autant progressé à la salle, pourtant j'y ai jamais passé aussi peu de temps. Je te partage mes séances, avec les charges et les temps de repos.": "I've never made this much progress at the gym, yet I've never spent so little time there. I'm sharing my workouts, with the weights and the rest times.", "La vidéo en entier": "Watch the full video", "Pourquoi j'écris mes workouts": "Why I write my workouts",
+  "Basket": "Basketball", "Avant de jouer": "Before I play", "Mes échauffements, et ce que je me dis avant un match.": "My warm-ups, and what I tell myself before a game.",
   "Entraîne-toi avec moi": "Train with me",  "Voir mes séances": "See my workouts", "Avant": "Before", "La séance": "The workout", "Après": "After", "Avant la salle": "Before the gym",  "Après la salle": "After the gym",  "Repos": "Rest", "Arrêter": "Stop", "C'est reparti": "Go again", "Aujourd'hui": "Today", "Hier": "Yesterday",
   "Je fais léger, j'ai basket le lendemain.": "Going light, I've got basketball the next day.",
   "Objectif :": "Goal:",
@@ -207,9 +209,10 @@ const EN = {
   "à vide, puis": "empty bar, then", "barre à vide": "empty bar", "sans lest": "no added weight", "sans lest, puis": "bodyweight, then", "et": "and",
   "Je te montre ce que je fais à la salle, avec mes charges et mes temps de repos.": "I'll show you what I do at the gym, with my weights and my rest times.",
   "Laisse ton e-mail et accède à mes séances": "Drop your email and get my workouts", "C'est gratuit. Si tu me donnes ton poids et ton niveau, j'adapte mes charges pour toi. Sinon, tu vois les miennes.": "It's free. Give me your weight and your level and I'll adjust my weights for you. If not, you'll see mine.",
-  "Débutant": "Beginner", "Je t'envoie mes séances par e-mail. Tu te désinscris en un clic. Ton poids et ton niveau restent sur ton téléphone.": "I'll send you my workouts by email. Unsubscribe in one click. Your weight and level stay on your phone.", "Ton poids et ton niveau restent sur ton téléphone.": "Your weight and level stay on your phone.",
+  "Débutant": "Beginner", "Je garde ton e-mail pour te prévenir quand je sors quelque chose de nouveau. Tu te désinscris quand tu veux.": "I keep your email to let you know when I put out something new. Unsubscribe whenever you want.", "Ton poids et ton niveau restent sur ton téléphone.": "Your weight and level stay on your phone.",
   "Mets un poids entre 35 et 200 kg, ou laisse la case vide.": "Enter a weight between 35 and 200 kg, or leave it empty.", "Choisis aussi ton niveau, ou laisse le poids vide.": "Pick your level too, or leave the weight empty.", "Mets aussi ton poids, ou ne choisis pas de niveau.": "Add your weight too, or don't pick a level.",
   "Il me faut ton e-mail pour t'ouvrir les séances. Vérifie qu'il est bien écrit.": "I need your email to open the workouts. Check it's typed right.", "Ça n'a pas marché. Réessaie dans une minute.": "That didn't work. Try again in a minute.",
+  "Mon pré-workout": "My pre-workout", "Le shaker que je bois 30 à 45 minutes avant la séance.": "The shake I drink 30 to 45 minutes before the workout.", "Pour la concentration": "For focus", "Le complément que je prends le matin et avant la salle pour rester focus.": "The supplement I take in the morning and before the gym to stay focused.", "Ma récup": "My recovery", "Ce que je fais et ce que je prends après la séance.": "What I do and what I take after the workout.",
   "Le shaker que je bois avant": "The shake I drink before", "Pure Workout et 2 pastilles HydraPure dans 400 ml d'eau, 30 à 45 minutes avant la séance. C'est sans caféine.": "Pure Workout and 2 HydraPure tablets in 400 ml of water, 30 to 45 minutes before the workout. No caffeine.",
   "Mon visage, après la douche": "My face, after the shower", "Je sèche bien mon visage, puis je fais mon skincare. Un soir par semaine, je mets le L63 de Typology, 3 ou 4 gouttes.": "I dry my face well, then do my skincare. One night a week I use Typology's L63, 3 or 4 drops.",
   "Voir chez Nutripure": "See it at Nutripure", "Voir chez Typology": "See it at Typology", "Le reste arrive bientôt.": "The rest is coming soon.",
@@ -232,16 +235,18 @@ h3{font-size:26px;line-height:1.2;letter-spacing:-.015em}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hero{position:relative;min-height:min(100dvh,860px);display:flex;align-items:flex-end;background:#0b0b0a url(miroir.jpg) 50% 34%/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,var(--bg) 88%);z-index:1}
+.hero::before{content:"";position:absolute;inset:32% 0 0;background:linear-gradient(transparent,rgba(14,15,14,.68) 42%,var(--bg) 90%);z-index:1}
 .hero .w{width:100%;padding-bottom:40px;position:relative;z-index:1}
 .lg{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px;z-index:1;display:flex;background:rgba(14,15,14,.6);border-radius:var(--rb);padding:3px}.lg button{min-width:44px;min-height:44px;padding:9px 12px;border-radius:var(--rb);font-weight:600;font-size:14px;color:#d4d2cc}.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hero p{margin:14px 0 24px;max-width:30ch;font-size:17px;color:#d4d2cc}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}.pq{display:block;width:max-content;margin-top:20px;color:#d4d2cc;font-size:16px;text-decoration:underline;text-underline-offset:5px}.pq+.pq{margin-top:14px}.hero.court .pq{display:none}
+.hero p{margin:14px 0 24px;max-width:34ch;font-size:17px;color:#d4d2cc}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:var(--rb);transition:transform .15s}.btn:active,.t:active{transform:scale(.97)}
 nav{padding:12px 0}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--soft);border-radius:var(--rb);padding:4px}
 .tabs button{padding:11px 4px;border-radius:var(--rb);color:var(--mut);font-weight:600;font-size:15px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .mj{margin:4px 0 12px;font-weight:600}.mj span{font-weight:400;color:var(--mut)}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.types button{padding:10px 2px;border-radius:14px;border:1.5px solid var(--line);color:var(--mut);font-size:13px;line-height:1.35}.types b{display:block;font-size:16px;font-weight:600}
+.types .bk{grid-column:1/-1;border-style:dashed}.types .bk b{display:inline;margin-right:8px}
 .types button[aria-pressed=true]{border-color:var(--acc);background:var(--card)}.types button[aria-pressed=true] b{color:var(--ink)}
 .sh{padding:22px 0 0}.sh h2{font-size:36px}.sh p{margin-top:6px}.sh .d{color:var(--mut);font-size:15px}.sh .b{margin-top:14px}
 .go{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:16px}.go .btn{padding:12px 24px}.go span{font-weight:600}.go .z{color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
@@ -257,7 +262,7 @@ nav{padding:12px 0}
 .vid{padding:14px 0 4px}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.vid p{margin-top:8px;font-size:13px;color:var(--mut)}.vid a{text-underline-offset:3px}
 .vc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.vc button{border:1.5px solid var(--line);border-radius:var(--rb);padding:10px 15px;font-size:14px;font-weight:600;color:var(--mut)}.vc button[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
 .r{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.t{border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);transition:transform .15s}
-.pan{padding-top:26px}.pan p{color:var(--mut);margin-top:12px;font-size:17px}.pr{margin-top:18px;padding:20px;background:var(--card);border-radius:var(--r)}.pr p{font-size:16px;margin-top:8px}.pr a{display:inline-block;margin-top:14px;border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);text-decoration:none}
+.pan{padding-top:26px}.pan p{color:var(--mut);margin-top:12px;font-size:17px}.pr{margin-top:18px;padding:20px;background:var(--card);border-radius:var(--r)}.pr p{font-size:16px;margin-top:8px}.bt{opacity:.55;border:1.5px dashed var(--line);background:transparent}.bt h3,.bt p{color:var(--mut)}.bs{display:inline-block;margin-bottom:10px;border:1.5px solid var(--mut);color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:var(--rb)}.pr a{display:inline-block;margin-top:14px;border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);text-decoration:none}
 #min{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:var(--bg);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;visibility:hidden;transform:translateY(110%);transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s}#min.on{visibility:visible;transform:none}
 #min.fin{background:var(--acc);padding-top:34px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}#min.fin span,#min.fin button{display:none}#min.fin strong{font-size:36px}#min strong{font-size:30px;font-variant-numeric:tabular-nums;font-weight:600}#min button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ex button{border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:11px 18px;border-radius:var(--rb);transition:transform .15s}.ex button:active{transform:scale(.97)}
@@ -269,18 +274,18 @@ nav{padding:12px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:800px){.hero{background-size:auto 190%;background-position:50% 44%}}
 </style></head><body>
-<header class="hero"><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>Je te montre ce que je fais à la salle, avec mes charges et mes temps de repos.</p><a class="btn" href="#s" data-t>Voir mes séances</a></div></header>
+<header class="hero"><video poster="intro.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="intro-mobile.mp4" type="video/mp4" media="(max-width:799px)"><source src="intro.mp4" type="video/mp4"></video><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>J'ai jamais autant progressé à la salle, pourtant j'y ai jamais passé aussi peu de temps. Je te partage mes séances, avec les charges et les temps de repos.</p><a class="btn" href="#s" data-t>Voir mes séances</a></div></header>
 <section class="w" id="a" hidden><form class="q" novalidate><h2 data-t>Laisse ton e-mail et accède à mes séances</h2><p data-t>C'est gratuit. Si tu me donnes ton poids et ton niveau, j'adapte mes charges pour toi. Sinon, tu vois les miennes.</p>
 <div id="cm"><label for="mail" data-t>Ton e-mail</label><input id="mail" type="email" autocomplete="email" required></div>
 <label for="kg"><span data-t>Ton poids (kg)</span> <i data-t>facultatif</i></label><input id="kg" type="number" inputmode="decimal" min="35" max="200" placeholder="75">
 <fieldset data-q="niv"><legend><span data-t>Ton niveau</span> <i data-t>facultatif</i></legend><div class="ch"><button type="button" data-t aria-pressed="false">Débutant</button><button type="button" data-t aria-pressed="false">Régulier</button><button type="button" data-t aria-pressed="false">Avancé</button></div></fieldset>
 <p class="er" id="er" role="alert" hidden></p>
-<button class="btn" data-t>Voir les séances</button><small id="mention" data-t>Je t'envoie mes séances par e-mail. Tu te désinscris en un clic. Ton poids et ton niveau restent sur ton téléphone.</small></form></section>
+<button class="btn" data-t>Voir les séances</button><small id="mention" data-t>Je garde ton e-mail pour te prévenir quand je sors quelque chose de nouveau. Tu te désinscris quand tu veux.</small></form></section>
 <nav id="s"><div class="w"><div class="tabs" role="tablist"><button role="tab" data-t data-k="avant" aria-selected="false">Avant</button><button role="tab" data-t data-k="seance" aria-selected="true">La séance</button><button role="tab" data-t data-k="apres" aria-selected="false">Après</button></div></div></nav>
 <main class="w">
-<div data-p="avant" class="pan" hidden><h2 data-t>Avant la salle</h2><div class="pr"><h3 data-t>Le shaker que je bois avant</h3><p data-t>Pure Workout et 2 pastilles HydraPure dans 400 ml d'eau, 30 à 45 minutes avant la séance. C'est sans caféine.</p><a href="https://www.nutripure.fr/fr/musculation/91-pure-workout.html" target="_blank" rel="noopener" data-t>Voir chez Nutripure</a></div><p data-t>Le reste arrive bientôt.</p></div>
+<div data-p="avant" class="pan" hidden><h2 data-t>Avant la salle</h2><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Mon pré-workout</h3><p data-t>Le shaker que je bois 30 à 45 minutes avant la séance.</p></div><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Pour la concentration</h3><p data-t>Le complément que je prends le matin et avant la salle pour rester focus.</p></div></div>
 <div data-p="seance"><p class="mj" id="mj" hidden></p><div class="types" id="types"></div><div id="seance"></div></div>
-<div data-p="apres" class="pan" hidden><h2 data-t>Après la salle</h2><div class="pr"><h3 data-t>Mon visage, après la douche</h3><p data-t>Je sèche bien mon visage, puis je fais mon skincare. Un soir par semaine, je mets le L63 de Typology, 3 ou 4 gouttes.</p><a href="https://www.typology.com/" target="_blank" rel="noopener" data-t>Voir chez Typology</a></div><p data-t>Le reste arrive bientôt.</p></div>
+<div data-p="apres" class="pan" hidden><h2 data-t>Après la salle</h2><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Ma récup</h3><p data-t>Ce que je fais et ce que je prends après la séance.</p></div></div>
 </main>
 <div id="min" role="timer"><span data-t>Repos</span><strong>0:00</strong><button data-t>Arrêter</button></div>
 <script>
@@ -352,15 +357,19 @@ const pied=()=>`<div class="pied"><div class="ex"><button data-e="envoi">${L('En
 // Un jour sans salle : une ligne en haut, puis les dernières séances
 function motDuJour(){const n=new Date(),d=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),t=SEANCES.some(x=>x.date===d)?'':JOURS[d]||(n.getDay()===6?'repos':''),m=id('mj');
   m.hidden=!t;if(t)m.innerHTML=`${L("Aujourd'hui, "+t+'.')} <span>${L('Voilà mes dernières séances.')}</span>`}
+// Le basket : pas encore de séance publique, la case porte la date du dernier basket (JOURS)
+let bk=false;const jb=Object.keys(JOURS).filter(d=>JOURS[d]==='basket').sort().pop();
+function tuiles(x){id('types').innerHTML=TYPES.map(([k,n])=>{const y=dernier(k);return`<button data-i="${SEANCES.indexOf(y)}" aria-pressed="${y===x}"><b>${n}</b>${jour(y.date)}</button>`}).join('')+`<button class="bk" data-i="b" aria-pressed="${bk}"><b>${L('Basket')}</b>${jb?jour(jb)+' · ':''}Coming soon</button>`}
+function basket(){bk=true;motDuJour();tuiles();id('seance').innerHTML=`<div class="sh"><h2>${L('Basket')}</h2>${jb?`<p class="d">${longue(jb)}</p>`:''}</div><div class="pr bt"><span class="bs">Coming soon</span><h3>${L("Avant de jouer")}</h3><p>${L("Mes échauffements, et ce que je me dis avant un match.")}</p></div>`}
 function montre(i){vue=i;motDuJour();const x=SEANCES[i],T=temps(x);
-  id('types').innerHTML=TYPES.map(([k,n])=>{const y=dernier(k);return`<button data-i="${SEANCES.indexOf(y)}" aria-pressed="${y===x}"><b>${n}</b>${jour(y.date)}</button>`}).join('');
+  bk=false;tuiles(x);
   id('seance').innerHTML=tete(x,T)+x.blocs.map((b,i)=>bloc(x,b,i,T)).join('')+pied()}
-id('types').onclick=e=>{const b=e.target.closest('button');if(b)montre(+b.dataset.i)};
+id('types').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.i==='b'?basket():montre(+b.dataset.i)};
 if(!KIT&&!HUB)id('mention').textContent="Version de démonstration : ton e-mail n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.";
 $('[data-t]').forEach(e=>e.dataset.t=e.textContent);
 function langue(l){lang=l;document.documentElement.lang=l;document.title=L('Entraîne-toi avec moi');
   id('h').textContent=L('Entraîne-toi avec moi');
-  $('[data-t]').forEach(e=>e.textContent=L(e.dataset.t));$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));montre(vue)}
+  $('[data-t]').forEach(e=>e.textContent=L(e.dataset.t));$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));bk?basket():montre(vue)}
 $('.lg button').forEach(b=>b.onclick=()=>langue(b.dataset.l));
 langue(lang==='en'?'en':'fr');
 
@@ -373,6 +382,7 @@ async function exporte(b){const dit=(t,q)=>{b.textContent=L(t);setTimeout(()=>b.
   const url=location.origin+location.pathname+'?s='+SEANCES[vue].type;
   if(navigator.share){try{await navigator.share({title:L('Entraîne-toi avec moi'),url})}catch{}return}
   await copie(url);dit('Lien copié','Envoyer la séance')}
+
 
 // Le questionnaire
 // Sans formulaire Kit : démonstration, l'email n'est ni envoyé ni gardé
