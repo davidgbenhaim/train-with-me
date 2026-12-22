@@ -6,6 +6,38 @@
    min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
 const SEANCES = [
   {
+    date: "2026-12-22",
+    type: "upper",
+    titre: "Épaules et bras",
+    mot: "Je fais léger, j'ai basket le lendemain.",
+    but: "tenir 14 kg aux élévations latérales sur les trois séries.",
+    blocs: [
+      { nom: "Échauffement", min: 7, exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Mobilité des chevilles, genou au mur", "8 par côté"],
+        ["Élévations latérales légères", "1 × 15", "", "Prévu : 6 kg"] ] },
+      { nom: "Élévations latérales", n: "3 séries", min: 12, repos: [60], exos: [
+        ["Élévations latérales, haltères", "3 × 12", "12 kg si la troisième pèse", "Prévu : 14 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Superset", n: "3 tours", min: 13, repos: [75], exos: [
+        ["Développé incliné à 45°, haltères", "8", "", "Prévu : 30 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"] ] },
+      { nom: "Circuit bras et abdos", n: "3 tours", min: 14, repos: [45], exos: [
+        ["Curl incliné", "10", "", "Prévu : 14 kg"],
+        ["Extension au-dessus de la tête, haltère", "10", "", "Prévu : 20 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 8, facultatif: true, repos: [45], exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "12"] ] },
+      { nom: "Étirements", min: 14, note: "à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
     date: "2026-12-21",
     type: "push",
     titre: "Pecs, épaules et triceps",
@@ -32,38 +64,6 @@ const SEANCES = [
         ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
       { nom: "Étirements", min: 8, note: "à ne pas sauter", exos: [
         ["Pecs, épaules, triceps", "30 s"],
-        ["Open book", "8 par côté"],
-        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
-    ]
-  },
-  {
-    date: "2026-12-16",
-    type: "upper",
-    titre: "Épaules et bras",
-    mot: "Je fais léger, j'ai basket le lendemain.",
-    but: "tenir 14 kg aux élévations latérales sur les trois séries.",
-    blocs: [
-      { nom: "Échauffement", min: 8, exos: [
-        ["Écartés à l'élastique", "1 × 15"],
-        ["Rotations externes", "12 par côté"],
-        ["Mobilité des chevilles, genou au mur", "8 par côté"],
-        ["Élévations latérales légères", "1 × 15", "", "Prévu : 6 kg"] ] },
-      { nom: "Élévations latérales", n: "3 séries", min: 12, repos: [60], exos: [
-        ["Élévations latérales, haltères", "3 × 12", "12 kg si la troisième pèse", "Prévu : 14 kg"],
-        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
-      { nom: "Superset", n: "3 tours", min: 13, repos: [75], exos: [
-        ["Développé incliné à 45°, haltères", "8", "", "Prévu : 30 kg"],
-        ["Oiseau", "15", "", "Prévu : 6 kg"] ] },
-      { nom: "Circuit bras et abdos", n: "3 tours", min: 14, repos: [45], exos: [
-        ["Curl incliné", "10", "", "Prévu : 14 kg"],
-        ["Extension au-dessus de la tête, haltère", "10", "", "Prévu : 20 kg"],
-        ["Abdos du haut", ""] ] },
-      { nom: "S'il reste du temps", n: "2 tours", min: 8, facultatif: true, repos: [60], exos: [
-        ["Élévations latérales à la poulie", "15"],
-        ["Triceps à la poulie, corde", "12"] ] },
-      { nom: "Étirements", min: 12, note: "à ne pas sauter", exos: [
-        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
-        ["Mollets, hanches, bandelette", "30 à 45 s"],
         ["Open book", "8 par côté"],
         ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
     ]
