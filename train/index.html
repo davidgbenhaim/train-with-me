@@ -6,6 +6,35 @@
    min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
 const SEANCES = [
   {
+    date: "2026-12-24",
+    type: "legs",
+    titre: "Jambes",
+    but: "trois séries lourdes au squat, puis deux séries plus longues, propres et rapides.",
+    blocs: [
+      { nom: "Échauffement", min: 10, exos: [
+        ["Rouleau : quadriceps, fessiers, dorsaux", "2 min"],
+        ["Mobilité des chevilles, genou au mur", "10 par côté"],
+        ["Montée en charge au squat", "10, 5, 3", "", "À vide, puis 60 et 80 kg"] ] },
+      { nom: "Squat", min: 20, repos: [[150, "entre les séries"]], exos: [
+        ["Séries lourdes", "3 × 5", "", "Prévu : 90 kg"],
+        ["Séries de volume", "2 × 8", "", "Prévu : 80 kg"] ] },
+      { nom: "Superset", n: "2 tours", min: 10, repos: [75], exos: [
+        ["Soulevé de terre roumain", "8", "", "Prévu : 80 kg"],
+        ["Presse", "12", "Bassin collé au dossier", "Prévu : 140 kg"] ] },
+      { nom: "Circuit", n: "2 tours", min: 10, repos: [60], exos: [
+        ["Leg curl", "10", "", "Prévu : 50 kg"],
+        ["Abdos du bas", ""] ] },
+      { nom: "S'il reste du temps", min: 5, facultatif: true, exos: [
+        ["Élévations latérales à la poulie", "2 × 15"],
+        ["Mollets à la presse", "2 × 20", "", "Prévu : 140 kg"] ] },
+      { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
     date: "2026-12-22",
     type: "upper",
     titre: "Épaules et bras",
@@ -64,37 +93,6 @@ const SEANCES = [
         ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
       { nom: "Étirements", min: 8, note: "à ne pas sauter", exos: [
         ["Pecs, épaules, triceps", "30 s"],
-        ["Open book", "8 par côté"],
-        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
-    ]
-  },
-  {
-    date: "2026-12-15",
-    type: "legs",
-    titre: "Jambes",
-    but: "deux séries de 4 au squat à 105 kg, les deux pareilles et rapides.",
-    blocs: [
-      { nom: "Échauffement", min: 10, exos: [
-        ["Rouleau : quadriceps, fessiers, dorsaux", "2 min"],
-        ["Mobilité des chevilles, genou au mur", "10 par côté"],
-        ["Montée en charge au squat", "10, 5, 3, 1", "", "À vide, puis 60, 80 et 95 kg"] ] },
-      { nom: "Squat", min: 19, repos: [[45, "avant les sauts"], [180, "entre les séries"]], exos: [
-        ["Séries lourdes", "2 × 4", "Prévu : 105 kg", "Fait : 3 × 4 à 105 kg"],
-        ["Séries de volume", "2 × 6", "Prévu : 92,5 kg", "Fait : 2 × 6 à 90 kg"],
-        ["Sauts", "3 par série", "45 s après ta série, réception douce"] ] },
-      { nom: "Triset", n: "2 tours", min: 12, repos: [75], exos: [
-        ["Soulevé de terre roumain", "8", "Prévu : 85 kg", "Fait : 80 kg"],
-        ["Presse", "12", "Bassin collé au dossier", "Prévu : 140 kg"],
-        ["Mollets à la presse", "20", "", "Prévu : 140 kg"] ] },
-      { nom: "Circuit", n: "2 tours", min: 10, repos: [60], exos: [
-        ["Leg curl", "10", "", "Prévu : 50 kg"],
-        ["Leg extension", "12"],
-        ["Abdos du bas", ""] ] },
-      { nom: "S'il reste du temps", min: 9, facultatif: true, exos: [
-        ["Élévations latérales à la poulie", "3 × 15"] ] },
-      { nom: "Étirements", min: 15, note: "à ne pas sauter", exos: [
-        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
-        ["Mollets, hanches, bandelette", "30 à 45 s"],
         ["Open book", "8 par côté"],
         ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
     ]
@@ -219,7 +217,8 @@ const EN = {
   "Voir chez Nutripure": "See it at Nutripure", "Voir chez Typology": "See it at Typology", "Le reste arrive bientôt.": "The rest is coming soon.",
   "les trois séries à 30 kg au développé incliné.": "all three sets at 30 kg on the incline press.", "Fait : 14, 14 et 12 kg": "Done: 14, 14 and 12 kg",
   "Aujourd'hui, basket.": "Basketball today.", "Aujourd'hui, repos.": "Rest day today.", "Voilà mes dernières séances.": "Here are my latest workouts.", "Je ne l'ai pas fait cette fois.": "I skipped this one.",
-  "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 11 days away from it."
+  "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 11 days away from it.",
+  "trois séries lourdes au squat, puis deux séries plus longues, propres et rapides.": "three heavy squat sets, then two longer ones, clean and fast.", "À vide, puis 60 et 80 kg": "Empty bar, then 60 and 80 kg", "Je fais léger, j'ai basket le lendemain.": "Keeping it light, I've got basketball the next day."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Instrument+Sans:wght@400..700&display=swap">
