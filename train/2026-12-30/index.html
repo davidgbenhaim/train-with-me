@@ -1,0 +1,430 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Entraîne-toi avec moi</title>
+<meta name="description" content="Je te partage toutes mes séances gratuitement, avec tous mes exercices et les temps de repos."><meta property="og:type" content="website"><meta property="og:title" content="Entraîne-toi avec moi"><meta property="og:description" content="Je te partage toutes mes séances gratuitement, avec tous mes exercices et les temps de repos."><meta property="og:url" content="https://davidbenhaim.com/train/"><meta property="og:image" content="https://davidbenhaim.com/train/miroir.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>
+/* LES SÉANCES, la plus récente de chaque type (push, pull, legs, upper). Bloc réécrit par un script, ne pas le modifier à la main.
+   Exercice : [nom, séries × répétitions, précision, charge]. Repos : en secondes, ou [secondes, à quoi il sert].
+   min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
+const SEANCES = [
+  {
+    date: "2026-12-30",
+    type: "pull",
+    titre: "Dos et biceps",
+    but: "retrouver 7 tractions avec 15 kg de lest, après 16 jours sans.",
+    blocs: [
+      { nom: "Échauffement", min: 10, exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Tractions scapulaires", "1 × 8"],
+        ["Montée en charge aux tractions", "5, 3", "", "À vide, puis 7,5 kg"] ] },
+      { nom: "Tractions lestées", n: "5 séries", min: 17, repos: [[180, "séries lourdes"], [120, "séries de volume"]], exos: [
+        ["Séries lourdes", "2 × 7", "La 2e à 15 kg si la 1re vole", "Prévu : 12,5 à 15 kg"],
+        ["Séries de volume", "3 × 8", "", "Prévu : 5 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit", n: "3 tours", min: 12, repos: [75], exos: [
+        ["Tirage vertical", "10 à 12", "", "Prévu : 65 kg"],
+        ["Rowing, poitrine appuyée", "10", "Tiens 1 s en fin de mouvement", "Prévu : 52,5 kg"],
+        ["Abdos du bas", ""] ] },
+      { nom: "Triset", n: "3 tours", min: 11, repos: [60], exos: [
+        ["Curl incliné", "10 à 12", "Descends en 2 s. La dernière à l'échec, proprement", "Prévu : 14 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"],
+        ["Curl marteau", "12", "", "Prévu : 14 kg"] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 4, facultatif: true, exos: [
+        ["Élévations latérales à la poulie", "15"] ] },
+      { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
+        ["Mollets, hanches, dorsaux", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
+    date: "2026-12-29",
+    type: "push",
+    titre: "Pecs, épaules et triceps",
+    but: "retrouver 90 kg au développé couché, deux séries de 5, après 19 jours sans.",
+    blocs: [
+      { nom: "Échauffement", min: 10, exos: [
+        ["Écartés à l'élastique", "2 × 15"],
+        ["Élévations latérales légères", "1 × 15", "Tiens 2 s en haut", "Prévu : 6 kg"],
+        ["Montée en charge au développé couché", "10, 5, 3, 2, 1", "", "À vide, puis 50, 60, 70 et 80 kg"] ] },
+      { nom: "Développé couché", n: "4 séries", min: 22, repos: [180], exos: [
+        ["Séries lourdes", "2 × 5", "85 kg si le 80 pèse à l'échauffement", "Prévu : 90 kg"],
+        ["Séries de volume", "2 × 8", "Descente contrôlée", "Prévu : 80 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit pecs et épaules", n: "3 tours", min: 14, repos: [60], exos: [
+        ["Développé incliné à 45°, haltères", "8", "Descends en 3 s", "Prévu : 34 kg"],
+        ["Élévations latérales, haltères", "15", "Zéro élan. La dernière en dégressive", "Prévu : 14 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "Circuit triceps", n: "3 tours", min: 14, repos: [45], exos: [
+        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg", "Fait : 6 kg, sans lest, puis 6 kg"],
+        ["Triceps à la poulie, corde", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg", "Fait : 17,5, 15 et 15 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 7, facultatif: true, exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "15", "", "Prévu : 17,5 kg"] ] },
+      { nom: "Étirements", min: 15, note: "à ne pas sauter", exos: [
+        ["Pecs, épaules, triceps", "30 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
+    faite: true,
+    date: "2026-12-24",
+    type: "legs",
+    titre: "Jambes",
+    lieu: "Ken Club",
+    but: "trois séries lourdes au squat, puis deux séries plus longues, propres et rapides.",
+    blocs: [
+      { nom: "Échauffement", min: 10, exos: [
+        ["Rouleau : quadriceps, fessiers, dorsaux", "2 min"],
+        ["Mobilité des chevilles, genou au mur", "10 par côté"],
+        ["Montée en charge au squat", "10, 5, 3", "", "À vide, puis 60 et 80 kg"] ] },
+      { nom: "Squat", min: 20, repos: [[150, "entre les séries"]], exos: [
+        ["Séries lourdes", "3 × 4", "", "Fait : 100 kg"],
+        ["Séries de volume", "2 × 8", "", "Fait : 80 kg"],
+        ["Sauts", "", "Après les squats"] ] },
+      { nom: "Superset", n: "3 tours", min: 10, repos: [75], exos: [
+        ["Soulevé de terre roumain", "8 à 10", "", "Fait : 80 kg"],
+        ["Presse", "10", "Bassin collé au dossier", "Fait : 140 kg"] ] },
+      { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "2 × 60 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
+    faite: true,
+    date: "2026-12-22",
+    type: "upper",
+    titre: "Épaules et bras",
+    mot: "Charge et intensité plus légères pour préparer la Monday League.",
+    but: "tenir 14 kg aux élévations latérales sur les trois séries.",
+    blocs: [
+      { nom: "Échauffement", min: 7, exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Mobilité des chevilles, genou au mur", "8 par côté"],
+        ["Élévations latérales légères", "1 × 15", "", "Prévu : 6 kg"] ] },
+      { nom: "Élévations latérales", n: "3 séries", min: 12, repos: [60], exos: [
+        ["Élévations latérales, haltères", "3 × 12", "12 kg si la troisième pèse", "Prévu : 14 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Superset", n: "3 tours", min: 13, repos: [75], exos: [
+        ["Développé incliné à 45°, haltères", "8", "", "Prévu : 30 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"] ] },
+      { nom: "Circuit bras et abdos", n: "3 tours", min: 14, repos: [45], exos: [
+        ["Curl incliné", "10", "", "Prévu : 14 kg"],
+        ["Extension au-dessus de la tête, haltère", "10", "", "Prévu : 20 kg"],
+        ["Abdos du haut", ""] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 8, facultatif: true, repos: [45], exos: [
+        ["Élévations latérales à la poulie", "15"],
+        ["Triceps à la poulie, corde", "12"] ] },
+      { nom: "Étirements", min: 14, note: "à ne pas sauter", exos: [
+        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
+        ["Mollets, hanches, bandelette", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  }
+];
+/* LES JOURS SANS SALLE, réécrit par le même script : « basket » ou « repos ». Le samedi, c'est repos sans rien écrire. */
+const JOURS = {"2026-12-17": "basket", "2026-12-27": "basket", "2026-12-28": "repos", "2027-01-03": "basket"};
+/* LES VIDÉOS. Par exercice : [identifiant YouTube, chaîne, seconde de départ, étiquette]. */
+const RP="Renaissance Periodization",
+  SQUAT=[["i7J5h7BJ07g",RP]], COUCHE=[["gMgvBspQ9lk",RP]], TRACTION=[["WfJKP8HO2NQ","Kiwi Tim Strength Coach"]], LATERALE=[["OuG1smZTsQQ",RP]],
+  MOLLETS=["iIQx2Cx2NoQ","Garrett McLaughlin",4,"Mollets"], HANCHES=["_HrlhENbT0w","E3 Rehab Exercise Library",0,"Hanches"];
+const VIDEOS = {
+  "Squat": SQUAT, "Montée en charge au squat": SQUAT,
+  "Développé couché": COUCHE, "Montée en charge au développé couché": COUCHE,
+  "Tractions lestées": TRACTION, "Montée en charge aux tractions": TRACTION,
+  "Élévations latérales légères": LATERALE, "Élévations latérales, haltères": LATERALE,
+  "Écartés à l'élastique": [["MnDpmNYUjbc","Functional Bodybuilding"]],
+  "Rotations externes": [["UyBb2-bP0CU","E3 Rehab Exercise Library"]],
+  "Mobilité des chevilles, genou au mur": [["Y48sAE4m2Uc","Peak Physio"]],
+  "Tractions scapulaires": [["pE8PJsWEV7k","Functional Bodybuilding"]],
+  "Face pull léger": [["-MODnZdnmAQ",RP]],
+  "Développé incliné à 45°, haltères": [["5CECBjd7HLQ",RP]],
+  "Oiseau": [["34gVHrkaiz0",RP]],
+  "Curl incliné": [["aTYlqC_JacQ",RP]],
+  "Extension au-dessus de la tête, haltère": [["G4Vdjr-byjE","OPEX Fitness"]],
+  "Extension au-dessus de la tête, poulie": [["kqidUIf1eJE",RP]],
+  "Élévations latérales à la poulie": [["Z5FA9aq3L6A","PureGym"]],
+  "Triceps à la poulie, corde": [["-xa-6cQaZKY",RP]],
+  "Dips lestés": [["UZ_kEpmACZ4","Rogue Fitness"]],
+  "Tirage vertical": [["EUIri47Epcg",RP]],
+  "Rowing, poitrine appuyée": [["_FrrYQxA6kc",RP]],
+  "Sauts": [["BRfxI2Es2lE","PureGym"]],
+  "Soulevé de terre roumain": [["zU-f6DMCdAI","PureGym"]],
+  "Presse": [["yZmx_Ac3880",RP]],
+  "Mollets à la presse": [["KxEYX_cuesM",RP]],
+  "Leg curl": [["Orxowest56U",RP]],
+  "Leg extension": [["m0FOpMEgero",RP]],
+  "Open book": [["EHZJns1bXPM","The Active Life"]],
+  "Suspension à la barre": [["0Bx_Ap7-EwU","OPEX Fitness"]],
+  "Rouleau : quadriceps, fessiers, dorsaux": [["cv57kA6rktc","Runner's World",3,"Quadriceps"],["9shh6t5UFwk","Verdure Sports Massage",0,"Fessiers"],["tZBYwdRVz8c","Verdure Sports Massage",0,"Dorsaux"]],
+  "Ischios, quadriceps, fessiers": [["F0-NWILvl_g","Orillia Sports Medicine",5,"Ischios"],["R7g1POiEoZs","E3 Rehab Exercise Library",0,"Quadriceps"],["1o7awuDGzag","Atomic Athlete",0,"Fessiers"]],
+  "Mollets, hanches, bandelette": [MOLLETS,HANCHES,["cf3hapBV-Nc","Medbridge",0,"Bandelette"]],
+  "Mollets, hanches, dorsaux": [MOLLETS,HANCHES,["vciicbDxUME","Hockey Training",0,"Dorsaux"]],
+  "Pecs, épaules, triceps": [["OHtz3C0v9lM","Rehab My Patient",0,"Pecs"],["h_5_0zAzU5Y","Your House Fitness",0,"Épaules"],["zzvDO56B0HE","Sportsinjuryclinic.net",3,"Triceps"]]
+};
+/* L'ANGLAIS. Une phrase absente d'ici s'affiche en français. Les charges, « par côté » et les durées se traduisent seules. */
+const EN = {
+  "Faite": "Done", "Toutes mes séances": "All my workouts", "La playlist": "The playlist", "sons, dans l'ordre de ma séance": "tracks, in the order I played them", "seulement sur YouTube Music": "only on YouTube Music", "Voir les": "See all", "sons": "tracks",
+  "Épaules et bras": "Shoulders and arms", "Jambes": "Legs",  
+  "Échauffement": "Warm-up", "Élévations latérales": "Lateral raises", "Superset": "Superset", "Circuit bras et abdos": "Arms and abs circuit", "S'il reste du temps": "If there's time left", "Étirements": "Stretching", "Squat": "Squat", "Triset": "Triset", "Circuit": "Circuit",   
+  "Écartés à l'élastique": "Band pull-aparts", "Rotations externes": "External rotations", "Mobilité des chevilles, genou au mur": "Ankle mobility, knee to wall", "Élévations latérales légères": "Light lateral raises", "Élévations latérales, haltères": "Dumbbell lateral raises", "12 kg si la troisième pèse": "12 kg if the third set feels heavy", "Face pull léger": "Light face pulls", "Pendant les repos": "During rest periods",
+  "Développé incliné à 45°, haltères": "45° incline dumbbell press", "Oiseau": "Rear delt fly", "Curl incliné": "Incline curl", "Extension au-dessus de la tête, haltère": "Overhead dumbbell extension", "Abdos du haut": "Upper abs", "Abdos du bas": "Lower abs", "Élévations latérales à la poulie": "Cable lateral raises", "Triceps à la poulie, corde": "Rope triceps pushdown",
+  "Ischios, quadriceps, fessiers": "Hamstrings, quads, glutes", "Mollets, hanches, bandelette": "Calves, hips, IT band", "Open book": "Open book", "Suspension à la barre": "Dead hang", 
+  "Rouleau : quadriceps, fessiers, dorsaux": "Foam roller: quads, glutes, lats", "Montée en charge au squat": "Squat ramp-up", "À vide, puis 60, 80 et 95 kg": "Empty bar, then 60, 80 and 95 kg", "Séries lourdes": "Heavy sets", "Séries de volume": "Volume sets", "Sauts": "Jumps", 
+  "Soulevé de terre roumain": "Romanian deadlift", "Presse": "Leg press", "Bassin collé au dossier": "Hips flat against the pad", "Mollets à la presse": "Leg press calf raises", "Leg curl": "Leg curl", "Leg extension": "Leg extension",
+  "Dos et biceps": "Back and biceps", "Pecs, épaules et triceps": "Chest, shoulders and triceps",   
+  "Tractions scapulaires": "Scapular pull-ups", "Montée en charge aux tractions": "Pull-up ramp-up", "À vide, puis 7,5 et 12,5 kg": "Bodyweight, then 7.5 and 12.5 kg", "Tractions lestées": "Weighted pull-ups",  
+  "Tirage vertical": "Lat pulldown", "Rowing, poitrine appuyée": "Chest-supported row", "Tiens 1 s en fin de mouvement": "Hold 1 s at the end", "Descends en 2 s": "2 s on the way down", "Descends en 3 s": "3 s on the way down", "La dernière à l'échec, proprement": "Last set to clean failure", "Mollets, hanches, dorsaux": "Calves, hips, lats",
+  "Tiens 2 s en haut": "Hold 2 s at the top", "Montée en charge au développé couché": "Bench press ramp-up", "À vide, puis 50, 60, 70 et 80 kg": "Empty bar, then 50, 60, 70 and 80 kg", "Développé couché": "Bench press",  "85 kg si le 80 pèse à l'échauffement": "85 kg if 80 feels heavy in the warm-up", "Descente contrôlée": "Controlled on the way down",
+  "Circuit pecs et épaules": "Chest and shoulders circuit", "Circuit triceps": "Triceps circuit", "Zéro élan. La dernière en dégressive": "No swinging. Last one as a drop set", "Dips lestés": "Weighted dips", "Buste penché, coudes serrés": "Lean forward, elbows tucked", "Extension au-dessus de la tête, poulie": "Overhead cable extension",  "Pecs, épaules, triceps": "Chest, shoulders, triceps",   "Vidéo": "Video",
+  "Ischios": "Hamstrings", "Quadriceps": "Quads", "Fessiers": "Glutes", "Mollets": "Calves", "Hanches": "Hips", "Bandelette": "IT band", "Dorsaux": "Lats", "Pecs": "Chest", "Épaules": "Shoulders",
+  "Copier la séance": "Copy the workout", "Copié": "Copied", 
+  "facultatif": "optional", "Ton poids (kg)": "Your weight (kg)", "Ton niveau": "Your level",  "Régulier": "Regular", "Avancé": "Advanced", "Ton énergie": "Your energy", "À plat": "Tired", "Normal": "Normal", "En forme": "Great",
+  "Ton e-mail": "Your email", "Voir les séances": "See the workouts", "Pour toi": "For you", "poids du corps": "bodyweight", "avec assistance": "assisted",  
+  "Version de démonstration : ton e-mail n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.": "Demo version: your email is neither sent nor saved. Your weight and level stay on your phone.", 
+  "J'ai jamais autant progressé à la salle, pourtant j'y ai jamais passé aussi peu de temps. Je te partage toutes mes séances gratuitement, avec tous mes exercices et les temps de repos.": "I've never made this much progress at the gym, yet I've never spent so little time there. I'll share all my workouts for free, with all my exercises and the rest times.", "La vidéo en entier": "Watch the full video", "Pourquoi j'écris mes workouts": "Why I write my workouts",
+  "Viens game avec moi": "Come hoop with me", "La Monday League, c'est ma ligue de basket à Paris. On joue toutes les semaines.": "Monday League is my basketball league in Paris. We play every week.", "Rejoindre la Monday League": "Join the Monday League",
+  "Basket": "Basketball", "Avant de jouer": "Before I play", "Mes échauffements, et ce que je me dis avant un match.": "My warm-ups, and what I tell myself before a game.",
+  "Entraîne-toi avec moi": "Train with me",  "Voir mes séances": "See my workouts", "Avant": "Before", "La séance": "The workout", "Après": "After", "Avant la salle": "Before the gym",  "Après la salle": "After the gym",  "Repos": "Rest", "Arrêter": "Stop", "C'est reparti": "Go again", "Aujourd'hui": "Today", "Hier": "Yesterday",
+  "Charge et intensité plus légères pour préparer la Monday League.": "Lighter load and intensity to get ready for Monday League.",
+  "Objectif :": "Goal:",
+  "tenir 14 kg aux élévations latérales sur les trois séries.": "hold 14 kg on lateral raises for all three sets.",
+  "deux séries de 4 au squat à 105 kg, les deux pareilles et rapides.": "two sets of 4 on squat at 105 kg, both the same and fast.",
+  "7 tractions avec 15 kg de lest, deux fois.": "7 pull-ups with 15 kg added, twice.",
+  "tenir 34 kg au développé incliné sur les trois séries de 8.": "hold 34 kg on the incline press for all three sets of 8.",
+  "avec les étirements": "with stretching", "à ne pas sauter": "don't skip it", "touche un exercice pour voir la vidéo": "tap an exercise to see the video",
+  "Tu enchaînes les deux, puis repos.": "Do both back to back, then rest.", "Tu enchaînes les trois, puis repos.": "Do all three back to back, then rest.",
+  "avant les sauts": "before the jumps", "entre les séries": "between sets", "séries lourdes": "heavy sets", "séries de volume": "volume sets",
+  "3 par série": "3 per set", "45 s après ta série, réception douce": "45 s after your set, soft landing", "Je finis par ça": "I finish with this",
+  "Fin de l'échauffement": "Warm-up done", "Fin des élévations": "Raises done", "Fin du superset": "Superset done", "Fin du circuit": "Circuit done", "Fin du squat": "Squats done", "Fin du triset": "Triset done", "Fin des tractions": "Pull-ups done", "Fin du développé couché": "Bench done", "Fin du bloc": "Block done", "Si tu l'as fait": "If you did it", "Fini": "Done",
+  "depuis le début": "in", "sans le bloc facultatif": "without the optional block", "vers": "around", "Je commence": "I'm starting", "Commencé vers": "Started around", "remettre à zéro": "reset",
+  "Envoyer la séance": "Send the workout", "Lien copié": "Link copied", "Changer mon poids ou mon niveau": "Change my weight or level",
+  "Les charges « Pour toi » sont calculées avec ton poids et ton niveau. C'est une estimation. Si la première série est trop dure, tu baisses. Si tu as un doute sur un mouvement, demande à un coach de ta salle.": "The “For you” weights are worked out from your weight and your level. They're an estimate. If the first set is too hard, go lighter. If you're unsure about a movement, ask a coach at your gym.",
+  "à vide, puis": "empty bar, then", "barre à vide": "empty bar", "sans lest": "no added weight", "sans lest, puis": "bodyweight, then", "et": "and",
+  "Je te montre ce que je fais à la salle, avec mes charges et mes temps de repos.": "I'll show you what I do at the gym, with my weights and my rest times.",
+  "Laisse ton e-mail et accède à mes séances": "Drop your email and get my workouts", "C'est gratuit. Si tu me donnes ton poids et ton niveau, j'adapte mes charges pour toi. Sinon, tu vois les miennes.": "It's free. Give me your weight and your level and I'll adjust my weights for you. If not, you'll see mine.",
+  "Débutant": "Beginner", "Je garde ton e-mail pour te prévenir quand je sors quelque chose de nouveau. Tu te désinscris quand tu veux.": "I keep your email to let you know when I put out something new. Unsubscribe whenever you want.", "Ton poids et ton niveau restent sur ton téléphone.": "Your weight and level stay on your phone.",
+  "Mets un poids entre 35 et 200 kg, ou laisse la case vide.": "Enter a weight between 35 and 200 kg, or leave it empty.", "Choisis aussi ton niveau, ou laisse le poids vide.": "Pick your level too, or leave the weight empty.", "Mets aussi ton poids, ou ne choisis pas de niveau.": "Add your weight too, or don't pick a level.",
+  "Il me faut ton e-mail pour t'ouvrir les séances. Vérifie qu'il est bien écrit.": "I need your email to open the workouts. Check it's typed right.", "Ça n'a pas marché. Réessaie dans une minute.": "That didn't work. Try again in a minute.",
+  "Mon pré-workout": "My pre-workout", "Le shaker que je bois 30 à 45 minutes avant la séance.": "The shake I drink 30 to 45 minutes before the workout.", "Pour la concentration": "For focus", "Le complément que je prends le matin et avant la salle pour rester focus.": "The supplement I take in the morning and before the gym to stay focused.", "Ma récup": "My recovery", "Ce que je fais et ce que je prends après la séance.": "What I do and what I take after the workout.",
+  "Le shaker que je bois avant": "The shake I drink before", "Pure Workout et 2 pastilles HydraPure dans 400 ml d'eau, 30 à 45 minutes avant la séance. C'est sans caféine.": "Pure Workout and 2 HydraPure tablets in 400 ml of water, 30 to 45 minutes before the workout. No caffeine.",
+  "Mon visage, après la douche": "My face, after the shower", "Je sèche bien mon visage, puis je fais mon skincare. Un soir par semaine, je mets le L63 de Typology, 3 ou 4 gouttes.": "I dry my face well, then do my skincare. One night a week I use Typology's L63, 3 or 4 drops.",
+  "Voir chez Nutripure": "See it at Nutripure", "Voir chez Typology": "See it at Typology", "Le reste arrive bientôt.": "The rest is coming soon.",
+  "les trois séries à 30 kg au développé incliné.": "all three sets at 30 kg on the incline press.", "Fait : 14, 14 et 12 kg": "Done: 14, 14 and 12 kg",
+  "Aujourd'hui, basket.": "Basketball today.", "Aujourd'hui, repos.": "Rest day today.", "Voilà mes dernières séances.": "Here are my latest workouts.", "Je ne l'ai pas fait cette fois.": "I skipped this one.",
+  "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 11 days away from it.",
+  "trois séries lourdes au squat, puis deux séries plus longues, propres et rapides.": "three heavy squat sets, then two longer ones, clean and fast.", "À vide, puis 60 et 80 kg": "Empty bar, then 60 and 80 kg", "Je fais léger, j'ai basket le lendemain.": "Keeping it light, I've got basketball the next day.",
+  "Après les squats": "After the squats",
+  "retrouver 90 kg au développé couché, deux séries de 5, après 19 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 19 days away from it.",
+  "retrouver 7 tractions avec 15 kg de lest, après 16 jours sans.": "get back to 7 pull-ups with 15 kg added, after 16 days away from them.", "La 2e à 15 kg si la 1re vole": "15 kg on the second if the first one flies", "Descends en 2 s. La dernière à l'échec, proprement": "Lower for 2 s. Last set to failure, clean form", "Curl marteau": "Hammer curl", "Fait : 6 kg, sans lest, puis 6 kg": "Done: 6 kg, bodyweight, then 6 kg", "Fait : 17,5, 15 et 15 kg": "Done: 17.5, 15 and 15 kg"
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{--bg:#0e0f0e;--card:#181a19;--soft:#1e2120;--line:#2b2f2d;--ink:#f1f1ee;--mut:#a5aaa6;--acc:#e58f7c;--acct:#eda393;--disp:"Newsreader",serif;--r:18px;--rb:999px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+.w{max-width:620px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);font-weight:370;letter-spacing:-.025em}
+h1{font-size:min(9.6vw,60px);line-height:1.05;white-space:nowrap}
+h2{font-size:42px;line-height:1.05}
+h3{font-size:26px;line-height:1.2;letter-spacing:-.015em}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hero{position:relative;min-height:min(100dvh,860px);display:flex;align-items:flex-end;background:#0b0b0a url(../miroir.jpg) 50% 34%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:32% 0 0;background:linear-gradient(transparent,rgba(14,15,14,.68) 42%,var(--bg) 90%);z-index:1}
+.hero .w{width:100%;padding-bottom:40px;position:relative;z-index:1}
+.lg{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px;z-index:1;display:flex;background:rgba(14,15,14,.6);border-radius:var(--rb);padding:3px}.lg button{min-width:44px;min-height:44px;padding:9px 12px;border-radius:var(--rb);font-weight:600;font-size:14px;color:#d4d2cc}.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}.pq{display:block;width:max-content;margin-top:20px;color:#d4d2cc;font-size:16px;text-decoration:underline;text-underline-offset:5px}.pq+.pq{margin-top:14px}#ver{margin-top:48px;color:var(--mut);font-size:13px;text-align:center}.hero.court .pq{display:none}
+.hero p{margin:14px 0 24px;max-width:34ch;font-size:17px;color:#d4d2cc}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:15px 26px;border-radius:var(--rb);transition:transform .15s}.btn:active,.t:active{transform:scale(.97)}
+nav{padding:12px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--soft);border-radius:var(--rb);padding:4px}
+.tabs button{padding:11px 4px;border-radius:var(--rb);color:var(--mut);font-weight:600;font-size:15px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.mj{margin:4px 0 12px;font-weight:600}.mj span{font-weight:400;color:var(--mut)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.types button{padding:10px 2px;border-radius:14px;border:1.5px solid var(--line);color:var(--mut);font-size:13px;line-height:1.35}.types b{display:block;font-size:16px;font-weight:600}
+.types .bk{grid-column:1/-1;border-style:dashed}.types .bk b{display:inline;margin-right:8px}
+.types button[aria-pressed=true]{border-color:var(--acc);background:var(--card)}.types button[aria-pressed=true] b{color:var(--ink)}
+.tt{display:inline-block;color:var(--acct);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:6px 0}.co{width:.95em;height:.95em;margin-left:.4em;vertical-align:-.12em;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.sh .ok{color:var(--acct);font-size:16px}.ok .co{margin:0 .45em 0 0}.tl{border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb)}.so{display:flex;align-items:center;gap:14px;text-decoration:none}.so img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:var(--soft);flex:none}.so b{font-weight:600}.so>span{min-width:0;overflow-wrap:anywhere}.sh{padding:22px 0 0}.sh h2{font-size:36px}.sh p{margin-top:6px}.sh .d{color:var(--mut);font-size:15px}.sh .b{margin-top:14px}
+.go{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:16px}.go .btn{padding:12px 24px}.go span{font-weight:600}.go .z{color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.en{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;color:var(--mut)}.en span{margin-right:auto}.en button{white-space:nowrap;min-height:44px;padding:0 11px;border:1.5px solid var(--line);border-radius:var(--rb);font-weight:600}.en button[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.mq{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:18px;padding-top:12px;border-top:1.5px solid var(--acc);color:var(--mut);font-size:14px}.mq b{color:var(--ink);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.mq small{font-size:14px;color:var(--mut);font-weight:400}
+.pied{margin-top:34px;padding-top:6px}.pied p{color:var(--mut);font-size:14px;margin-top:16px}
+.bloc{padding:26px 0 0}.bloc .i{color:var(--mut);font-size:15px;margin:2px 0 12px}
+.bloc ul{list-style:none;background:var(--card);border-radius:var(--r);padding:6px 18px}.bloc li{padding:13px 0}.bloc li+li{border-top:1px solid var(--line)}
+.l{display:flex;width:100%;justify-content:space-between;gap:14px;text-align:left}.l b{font-weight:600}.l .g{flex:1;min-width:0}.l .dr{text-align:right;white-space:nowrap;flex:none}.c{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.s{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.v{display:block;width:calc(100% + 36px);margin:-13px -18px;padding:13px 18px;text-align:left}
+.fl{white-space:nowrap}.fl::after{content:"";display:inline-block;margin-left:9px;border:5px solid transparent;border-left:8px solid var(--acc);border-right:0;transition:transform .15s}.v[aria-expanded=true] .fl::after{transform:rotate(90deg)}
+.vid{padding:14px 0 4px}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.vid p{margin-top:8px;font-size:13px;color:var(--mut)}.vid a{text-underline-offset:3px}
+.vc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.vc button{border:1.5px solid var(--line);border-radius:var(--rb);padding:10px 15px;font-size:14px;font-weight:600;color:var(--mut)}.vc button[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.r{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.t{border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);transition:transform .15s}
+.pan{padding-top:26px}.pan p{color:var(--mut);margin-top:12px;font-size:17px}.pr{margin-top:18px;padding:20px;background:var(--card);border-radius:var(--r)}.pr p{font-size:16px;margin-top:8px}.bt{opacity:.55;border:1.5px dashed var(--line);background:transparent}.bt h3,.bt p{color:var(--mut)}.bs{display:inline-block;margin-bottom:10px;border:1.5px solid var(--mut);color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:var(--rb)}.pr a{display:inline-block;margin-top:14px;border:1.5px solid var(--acc);color:var(--acct);font-weight:600;font-size:15px;padding:10px 18px;border-radius:var(--rb);text-decoration:none}
+#min{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--ink);color:var(--bg);padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:22px;visibility:hidden;transform:translateY(110%);transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s}#min.on{visibility:visible;transform:none}
+#min.fin{background:var(--acc);padding-top:34px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}#min.fin span,#min.fin button{display:none}#min.fin strong{font-size:36px}#min strong{font-size:30px;font-variant-numeric:tabular-nums;font-weight:600}#min button{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ex button{border:1.5px solid var(--line);font-weight:600;font-size:15px;padding:11px 18px;border-radius:var(--rb);transition:transform .15s}.ex button:active{transform:scale(.97)}
+.q{margin:34px 0 30px;padding:24px 20px;background:var(--card);border-radius:24px}.q h2{font-size:29px}.q>p{color:var(--mut);margin-top:8px}.q label,.q legend{display:block;font-weight:600;font-size:15px;margin:20px 0 8px}.q fieldset{border:0;margin-top:22px}.q legend{margin:0 0 8px;padding:0}
+.q i{font-style:normal;font-weight:400;color:var(--mut)}.er{color:var(--acct)!important;font-weight:600;font-size:15px;margin-top:14px!important}.re{margin-top:14px;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:8px 0}.q input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}.q input::placeholder{color:#8b908c}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ch button{padding:13px 4px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;font-size:15px;color:var(--mut)}.ch button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:var(--soft)}
+.q .btn{width:100%;margin-top:24px;text-align:center}.q small{display:block;margin-top:14px;color:var(--mut);font-size:13px}.av{display:block;color:var(--acct);font-size:17px;font-weight:600;margin-top:4px;white-space:normal}.hero.court{min-height:190px;background-position:50% 25%}.hero.court p,.hero.court .btn{display:none}.hero.court .w{padding-bottom:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:800px){.hero{background-size:auto 190%;background-position:50% 44%}}
+</style></head><body>
+<header class="hero"><video poster="../intro.jpg" autoplay muted loop playsinline aria-hidden="true"><source src="../intro-mobile.mp4" type="video/mp4" media="(max-width:799px)"><source src="../intro.mp4" type="video/mp4"></video><div class="lg"><button data-l="fr" lang="fr" aria-label="Français">FR</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div class="w"><h1 id="h"></h1><p data-t>J'ai jamais autant progressé à la salle, pourtant j'y ai jamais passé aussi peu de temps. Je te partage toutes mes séances gratuitement, avec tous mes exercices et les temps de repos.</p><a class="btn" href="#s" data-t>Voir mes séances</a><a class="pq" href="https://davidgbenhaim.substack.com/p/jai-jamais-autant-progresse-a-la" target="_blank" rel="noopener" data-t>Pourquoi j'écris mes workouts</a><a class="pq" id="film" href="https://www.instagram.com/davidgbenhaim/reel/DhOFALzA9wn/" target="_blank" rel="noopener" data-t>La vidéo en entier</a></div></header>
+<section class="w" id="a" hidden><form class="q" novalidate><h2 data-t>Laisse ton e-mail et accède à mes séances</h2><p data-t>C'est gratuit. Si tu me donnes ton poids et ton niveau, j'adapte mes charges pour toi. Sinon, tu vois les miennes.</p>
+<div id="cm"><label for="mail" data-t>Ton e-mail</label><input id="mail" type="email" autocomplete="email" required></div>
+<label for="kg"><span data-t>Ton poids (kg)</span> <i data-t>facultatif</i></label><input id="kg" type="number" inputmode="decimal" min="35" max="200" placeholder="75">
+<fieldset data-q="niv"><legend><span data-t>Ton niveau</span> <i data-t>facultatif</i></legend><div class="ch"><button type="button" data-t aria-pressed="false">Débutant</button><button type="button" data-t aria-pressed="false">Régulier</button><button type="button" data-t aria-pressed="false">Avancé</button></div></fieldset>
+<p class="er" id="er" role="alert" hidden></p>
+<button class="btn" data-t>Voir les séances</button><small id="mention" data-t>Je garde ton e-mail pour te prévenir quand je sors quelque chose de nouveau. Tu te désinscris quand tu veux.</small></form></section>
+<nav id="s"><div class="w"><div class="tabs" role="tablist"><button role="tab" data-t data-k="avant" aria-selected="false">Avant</button><button role="tab" data-t data-k="seance" aria-selected="true">La séance</button><button role="tab" data-t data-k="apres" aria-selected="false">Après</button></div></div></nav>
+<main class="w">
+<div data-p="avant" class="pan" hidden><h2 data-t>Avant la salle</h2><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Mon pré-workout</h3><p data-t>Le shaker que je bois 30 à 45 minutes avant la séance.</p></div><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Pour la concentration</h3><p data-t>Le complément que je prends le matin et avant la salle pour rester focus.</p></div></div>
+<div data-p="seance"><p class="mj" id="mj" hidden></p><div class="types" id="types"></div><div id="seance"></div></div>
+<div data-p="apres" class="pan" hidden><h2 data-t>Après la salle</h2><div class="pr bt"><span class="bs">Coming soon</span><h3 data-t>Ma récup</h3><p data-t>Ce que je fais et ce que je prends après la séance.</p></div></div>
+</main>
+<footer class="w" id="ver">v1.1</footer>
+<div id="min" role="timer"><span data-t>Repos</span><strong>0:00</strong><button data-t>Arrêter</button></div>
+<script>
+/* SEUL */const SEUL='2026-12-30';
+const KIT='10346889',HUB=false,DEMO=new URLSearchParams(location.search).has('mur');
+const $=s=>document.querySelectorAll(s),id=s=>document.getElementById(s);
+
+// La langue : ?lang=en ou ?lang=fr dans le lien, sinon celle du téléphone
+let lang=new URLSearchParams(location.search).get('lang')||(navigator.language.startsWith('fr')?'fr':'en');
+const L=s=>lang!=='en'?s:EN[s]??s.replace('Prévu : ','Planned: ').replace('Fait : ','Done: ').replace(' par côté',' per side').replace(' séries',' sets').replace(' tours',' rounds').replace(' à ',s.startsWith('Fait')?' at ':' to ').replace(/(\d),(\d)/,'$1.$2');
+
+// Onglets Avant, La séance, Après
+$('.tabs button').forEach(b=>b.onclick=()=>{$('[data-p]').forEach(e=>e.hidden=e.dataset.p!==b.dataset.k);$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));id('s').scrollIntoView()});
+
+// Le jour : « Aujourd'hui », « Hier », sinon la date (courte sur les boutons, longue sous le titre)
+const LOC=()=>lang==='en'?'en-US':'fr-FR',maj=t=>t[0].toUpperCase()+t.slice(1);
+const longue=d=>maj(new Date(d+'T00:00').toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}));
+function jour(d){const n=new Date(),j=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d+'T00:00'))/864e5);
+  return j===0?L("Aujourd'hui"):j===1?L('Hier'):new Date(d+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'short'})}
+/* Le temps, arrondi à 5 minutes. On arrondit la fin de chaque bloc, et la durée affichée est l'écart entre deux fins : tout s'additionne. */
+const cinq=x=>Math.round(x/5)*5;
+function temps(x){let t=0,a=0;return x.blocs.map(b=>{t+=b.min;const fin=cinq(t),d=fin-a;a=fin;return{fin,d}})}
+const duree=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const FINS={"Échauffement":"Fin de l'échauffement","Élévations latérales":"Fin des élévations","Superset":"Fin du superset","Squat":"Fin du squat","Triset":"Fin du triset","Tractions lestées":"Fin des tractions","Développé couché":"Fin du développé couché","S'il reste du temps":"Si tu l'as fait","Étirements":"Fini"};
+// « Je commence » : l'heure de départ, arrondie à 5 minutes, gardée 4 heures sur le téléphone
+let depart=null;try{const d=JSON.parse(localStorage.getItem('twm-go'));if(d&&Date.now()-d.t<144e5)depart=d}catch{}
+const heure=t=>{const d=new Date(t);return lang==='en'?d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')};
+const enRoute=()=>depart&&depart.s===SEANCES[vue].date;
+// L'écran reste allumé pendant la séance (dès « Je commence » ou le premier repos lancé)
+let eveil=null,garde=false;async function allume(){garde=true;try{if(!eveil||eveil.released)eveil=await navigator.wakeLock.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(garde&&document.visibilityState==='visible')allume()});
+/* Mes charges adaptées, si la personne donne son poids ET son niveau. Coefficients provisoires, sans source.
+   Au-dessus de mon poids, la charge monte moins vite que le poids (puissance 2/3). */
+const REF=79,NIV=[.4,.65,.9],FORME=[.85,1,1.05];let moi=null;
+function aToi(n,...x){if(!moi)return'';const t=x.join(' '),virg=v=>String(v).replace('.',lang==='en'?'.':',');
+  const r=moi.kg/REF,f=(r>1?r**(2/3):r)*NIV[moi.niv]*FORME[moi.forme],nb=v=>+v.replace(',','.');
+  // La montée en charge suit la même règle que la série lourde
+  const m=t.match(/À vide, puis (.+) kg/);if(m){const trac=/tractions/.test(n);if(trac&&moi.niv<2)return L('sans lest');
+    const v=[...new Set(m[1].split(/, | et /).map(y=>{const c=nb(y)*f;return trac?Math.round(c):Math.round(c/2.5)*2.5}))].filter(y=>trac?y>0:y>20);
+    return v.length?L(trac?'sans lest, puis':'à vide, puis')+' ≈ '+v.map(virg).join(', ').replace(/, ([^ ]+)$/,' '+L('et')+' $1')+' kg':L('barre à vide')}
+  // On part de ce que j'ai vraiment fait quand c'est noté, sinon de ce que j'avais prévu
+  const k=t.match(/Fait : (?:.* à )?([\d,]+) kg/)||t.match(/Prévu : ([\d,]+) kg/);if(!k)return'';
+  const c=f*nb(k[1]),pas=c<20?1:2.5;
+  if(/Dips lestés/.test(n)||(/Séries/.test(n)&&moi.tractions))return moi.niv<2?L(moi.niv?'poids du corps':'avec assistance'):'≈ '+Math.max(1,Math.round(c))+' kg';
+  return'≈ '+virg(Math.max(1,Math.round(c/pas)*pas))+' kg'}
+const repos=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60:'');
+const exo=([n,c='',s='',m=''],nb)=>{const t=aToi(n,s,m),k=VIDEOS[n]?n:/^Séries/.test(n)&&VIDEOS[nb]?nb:'',
+  mien=[s,m].filter(y=>/^(Prévu|Fait)/.test(y)),note=[s,m].filter(y=>y&&!/^(Prévu|Fait)/.test(y)),
+  d=`<span class="l"><span class="g"><b>${k?L(n).replace(/\S+$/,'<span class="fl">$&</span>'):L(n)}</b>${note.map(y=>`<span class="s">${L(y)}</span>`).join('')}${t?`<span class="av">${L('Pour toi')}${lang==='en'?':':' :'} ${t}</span>`:''}</span><span class="dr"><span class="c">${L(c)}</span>${mien.map(y=>`<span class="s">${L(y)}</span>`).join('')}</span></span>`;
+  return`<li>${k?`<button class="v" data-v="${k}" aria-expanded="false">${d}</button>`:d}</li>`};
+// La vidéo d'un exercice : elle ne se charge qu'au toucher, une seule ouverte à la fois
+function video(li,k,i=0){const v=VIDEOS[k],[y,ch,t=0]=v[i];let p=li.querySelector('.vid');if(!p){p=document.createElement('div');p.className='vid';li.append(p)}
+  p.innerHTML=`${v.length>1?`<div class="vc">${v.map((x,j)=>`<button data-j="${j}" aria-pressed="${j===i}">${L(x[3])}</button>`).join('')}</div>`:''}<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&mute=1&loop=1&playlist=${y}&playsinline=1&rel=0${t?'&start='+t:''}" title="${L('Vidéo')} : ${L(v[i][3]||k)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>${L('Vidéo')} : <a href="https://www.youtube.com/watch?v=${y}" target="_blank" rel="noopener">${ch}</a></p>`}
+function ouvre(b){const deja=b.getAttribute('aria-expanded')==='true';$('#seance .vid').forEach(x=>x.remove());$('#seance .v').forEach(x=>x.setAttribute('aria-expanded',false));
+  if(!deja){b.setAttribute('aria-expanded',true);video(b.parentNode,b.dataset.v)}}
+// Dans un bloc en « 3 tours », chaque exercice affiche « 3 × 15 » (ou « 3 séries » sans répétitions notées)
+const tours=(b,[n,c='',...x])=>{const t=(b.n||'').match(/^(\d) tours/);return[n,!t||c.includes('×')?c:c?t[1]+' × '+c:t[1]+' séries',...x]};
+const sousTitre=(b,t)=>[b.n&&L(b.n),(b.facultatif?L('facultatif')+' · + ':'')+duree(t.d),b.note&&L(b.note)].filter(Boolean).join(' · ');
+const enchaine=b=>/tours/.test(b.n||'')&&b.exos.length>1?L(b.exos.length>2?'Tu enchaînes les trois, puis repos.':'Tu enchaînes les deux, puis repos.'):'';
+function marque(x,b,i,T){const der=i===x.blocs.length-1,fac=x.blocs.reduce((a,y,j)=>a+(y.facultatif?T[j].d:0),0),h=enRoute()?`<small>${L('vers')} ${heure(depart.t+T[i].fin*6e4)}</small> `:'';
+  return`<div class="mq"><span>${L(FINS[b.nom]||(/^Circuit/.test(b.nom)?'Fin du circuit':'Fin du bloc'))}${der&&fac?`<br>${duree(T[i].fin-fac)} ${L('sans le bloc facultatif')}`:''}</span><b>${h}${duree(T[i].fin)}${i===0&&!h?` <small>${L('depuis le début')}</small>`:''}</b></div>`}
+const bloc=(x,b,i,T)=>{if(moi)moi.tractions=b.nom==='Tractions lestées';const e=enchaine(b);
+  return`<section class="bloc"><h3${b.fait?' class="fa"':''}>${L(b.nom)}${b.fait?CO:''}</h3><p class="i">${sousTitre(b,T[i])}${e?'<br>'+e:''}${i===0?' · '+L('touche un exercice pour voir la vidéo'):''}${b.saute?'<br>'+L('Je ne l\'ai pas fait cette fois.'):''}</p><ul>${b.exos.map(e=>exo(tours(b,e),b.nom)).join('')}</ul>${b.repos?`<div class="r">${b.repos.map(y=>{const[s,q]=[].concat(y);return`<button class="t" data-s="${s}">${L('Repos')} ${repos(s)}${q?(q.startsWith('séries')?', ':' ')+L(q):''}</button>`}).join('')}</div>`:''}${marque(x,b,i,T)}</section>`};
+const CO='<svg class="co" viewBox="0 0 20 20" role="img" aria-label="fait"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.7 2.6L14 7.4"/></svg>';
+const PLAYLISTS = {"2026-12-29": [["Party With The Boys", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a4/0c/8fa40cc9-4fcd-2b1c-5d9a-718917370a71/075679549983.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=iXc2q2_GwaI", "https://music.apple.com/fr/album/party-with-the-boys/6834158209?i=6834158434", "https://open.spotify.com/search/Party%20With%20The%20Boys%20Don%20Toliver"], ["Janice STFU", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=x30_IHP1x3s", "https://music.apple.com/fr/album/janice-stfu/6769568449?i=6769568596", "https://open.spotify.com/search/Janice%20STFU%20Drake"], ["Started From the Bottom", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8c/8b/af/8c8baf5c-4c0d-dcb3-d945-a3ee7bffeabd/00602537542314.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=UfQW8QkCfjM", "https://music.apple.com/fr/album/started-from-the-bottom/1440824484?i=1440824492", "https://open.spotify.com/search/Started%20From%20the%20Bottom%20Drake"], ["VOGUE", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=3WRzO0nFX4A", "https://music.apple.com/fr/album/vogue-feat-tame-impala-fka-twigs/6842594048?i=6842594052", "https://open.spotify.com/search/VOGUE%20Don%20Toliver"], ["$100,000,000", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=A2vGqoSB35Q", "https://music.apple.com/fr/album/%24100-000-000/6842594048?i=6842594054", "https://open.spotify.com/search/%24100%2C000%2C000%20Don%20Toliver"], ["I Was Never There", "The Weeknd et Gesaffelstein", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2a/aa/b4/2aaab42a-a4cb-a600-4a25-d78961495960/18UMGIM17204.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=cJVpXPSXGtk", "https://music.apple.com/fr/album/i-was-never-there/1363309866?i=1363310498", "https://open.spotify.com/search/I%20Was%20Never%20There%20The%20Weeknd%20Gesaffelstein"], ["SKELETONS (Chase B + Mike Dean + ANTHXNY LDN Extended Intro)", "Travis Scott", "https://i.ytimg.com/vi/p5SDeNhI4QU/default.jpg", "https://music.youtube.com/watch?v=p5SDeNhI4QU", null, null, ["SKELETONS", "Travis Scott", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/30/66/90/306690d4-2a29-402e-e406-6b319ce7731a/886447227169.jpg/200x200bb.jpg", "https://music.apple.com/fr/album/skeletons/1421241217?i=1421243024", "https://open.spotify.com/search/SKELETONS%20Travis%20Scott"]], ["Tuscan Leather", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8c/8b/af/8c8baf5c-4c0d-dcb3-d945-a3ee7bffeabd/00602537542314.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=aQ84e2ftyIg", "https://music.apple.com/fr/album/tuscan-leather/1440824484?i=1440824487", "https://open.spotify.com/search/Tuscan%20Leather%20Drake"], ["Cheetah Print (Extended)", "Drake", "https://i.ytimg.com/vi/N_tBUNRvzeo/default.jpg", "https://music.youtube.com/watch?v=N_tBUNRvzeo", null, null, ["Cheetah Print", "Drake et Sexyy Red", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/c0/e6/25c0e60b-5e99-58b2-6a52-821602141cce/26UMGIM63615.rgb.jpg/200x200bb.jpg", "https://music.apple.com/fr/album/cheetah-print/6769556940?i=6769557055", "https://open.spotify.com/search/Cheetah%20Print%20Drake%20Sexyy%20Red"]], ["Spin Bout U", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=qUfyX83py2E", "https://music.apple.com/fr/album/spin-bout-u/1652998965?i=1652999437", "https://open.spotify.com/search/Spin%20Bout%20U%20Drake%2021%20Savage"], ["What’s Next", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/63/2a/34/632a3488-d104-3ff1-dc02-4ed86f58ed05/21UMGIM18577.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=QBJ3Mb2M7Tk", "https://music.apple.com/fr/album/whats-next/1556669854?i=1556670527", "https://open.spotify.com/search/What%E2%80%99s%20Next%20Drake"], ["Janice STFU (If Mike Dean had produced it)", "Drake", "https://i.ytimg.com/vi/p29bX9Dxk-w/default.jpg", "https://music.youtube.com/watch?v=p29bX9Dxk-w", null, null], ["ALL THE LOVE + OG FREESTYLE", "Kanye West", "https://i.ytimg.com/vi/0WqFpm1NVe0/default.jpg", "https://music.youtube.com/watch?v=0WqFpm1NVe0", null, null], ["True Love (Extended Version)", "XXXTENTACION et Ye", "https://i.ytimg.com/vi/qcDXu2w6Q_M/default.jpg", "https://music.youtube.com/watch?v=qcDXu2w6Q_M", null, null], ["Welcome To The Jungle", "JAY-Z et Kanye West", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b1/d0/32/b1d03292-7f4e-2304-df0f-1a690d44c6cc/11UMGIM20800.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=Ah_U4Sf007c", "https://music.apple.com/fr/album/welcome-to-the-jungle/1440845249?i=1440845789", "https://open.spotify.com/search/Welcome%20To%20The%20Jungle%20JAY-Z%20Kanye%20West"], ["Who Gon Stop Me", "JAY-Z et Kanye West", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b1/d0/32/b1d03292-7f4e-2304-df0f-1a690d44c6cc/11UMGIM20800.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=3BOkx6I12hg", "https://music.apple.com/fr/album/who-gon-stop-me/1440845249?i=1440845793", "https://open.spotify.com/search/Who%20Gon%20Stop%20Me%20JAY-Z%20Kanye%20West"], ["No Church In The Wild", "JAY-Z et Kanye West", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b1/d0/32/b1d03292-7f4e-2304-df0f-1a690d44c6cc/11UMGIM20800.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=IetxV6YWv1c", "https://music.apple.com/fr/album/no-church-in-the-wild-feat-frank-ocean-the-dream/1440845249?i=1440845343", "https://open.spotify.com/search/No%20Church%20In%20The%20Wild%20JAY-Z%20Kanye%20West"], ["All The Love (But it will change your life)", "Kanye West", "https://i.ytimg.com/vi/tgWeUow2iXc/default.jpg", "https://music.youtube.com/watch?v=tgWeUow2iXc", null, null], ["Cold Shoulder", "Drake, Don Toliver et Yebba", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/45/62/bb4562a3-45a2-539c-b557-a18ea060a476/26UMGIM63616.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=AzUzdpHSUTo", "https://music.apple.com/fr/album/cold-shoulder/6818209777?i=6818209992", "https://open.spotify.com/search/Cold%20Shoulder%20Drake%20Don%20Toliver"], ["MY EYES (Second Part, epic cinematic orchestra)", "Travis Scott", "https://i.ytimg.com/vi/bx_ncEMsvfM/default.jpg", "https://music.youtube.com/watch?v=bx_ncEMsvfM", null, null], ["Whisper My Name (If Mike Dean had produced it)", "Drake", "https://i.ytimg.com/vi/n6tUZg72q3A/default.jpg", "https://music.youtube.com/watch?v=n6tUZg72q3A", null, null], ["ALL THE LOVE (But it WILL make you ascend)", "Kanye West", "https://i.ytimg.com/vi/N0dTobg5CjY/default.jpg", "https://music.youtube.com/watch?v=N0dTobg5CjY", null, null], ["ALL THE LOVE", "Kanye West", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/38/d1/4b38d146-381d-ace2-73df-24074576e62b/656465138828_cover.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=DM1UkOX6hIU", "https://music.apple.com/fr/album/all-the-love/1888707282?i=1888707290", "https://open.spotify.com/search/ALL%20THE%20LOVE%20Kanye%20West"], ["Heaven or Hell", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c2/a5/a5c2a541-9f56-7c98-eb01-3c3198267851/075679823908.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=z1K6GeIiMIA", "https://music.apple.com/fr/album/heaven-or-hell/1502318851?i=1502318855", "https://open.spotify.com/search/Heaven%20or%20Hell%20Don%20Toliver"], ["Hate To Say", "Tory Lanez", "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2e/68/fd/2e68fd9d-3d5c-d670-466b-2ba040ada1c2/18UMGIM04844.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=4Owt1ndN1hc", "https://music.apple.com/fr/album/hate-to-say/1428832200?i=1428833729", "https://open.spotify.com/search/Hate%20To%20Say%20Tory%20Lanez"], ["Shooters", "Tory Lanez", "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2e/68/fd/2e68fd9d-3d5c-d670-466b-2ba040ada1c2/18UMGIM04844.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=tAt3qs2Eeik", "https://music.apple.com/fr/album/shooters/1428832200?i=1428832984", "https://open.spotify.com/search/Shooters%20Tory%20Lanez"], ["Repeat", "Kidwild", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/8d/ab/e88dab71-1c54-3a60-254c-9e5d3ea0e978/711641609568.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=6ed8MD1gh-4", "https://music.apple.com/fr/album/repeat/6847678759?i=6847678762", "https://open.spotify.com/search/Repeat%20Kidwild"], ["Why DON'T You LOVE me?", "Tory Lanez", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/06/14/78/061478e8-b4d3-a759-41a7-325a9413bbd6/19UMGIM45859.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=sQhMq4nHfkY", "https://music.apple.com/fr/album/why-dont-you-love-me/1465172273?i=1465172397", "https://open.spotify.com/search/Why%20DON%27T%20You%20LOVE%20me%3F%20Tory%20Lanez"], ["Tyler Herro", "Jack Harlow", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d9/c6/19/d9c619a1-af1e-462c-e42e-35cb5a3f2160/075679798091.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=jo_sp22BbvE", "https://music.apple.com/fr/album/tyler-herro/1542886672?i=1542886960", "https://open.spotify.com/search/Tyler%20Herro%20Jack%20Harlow"], ["Hennessy Memories", "Tory Lanez", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/77/a3/98/77a398f5-461a-ca60-ebe3-bb2df78d26e2/cover.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=bHB0x1EBGqc", "https://music.apple.com/fr/album/hennessy-memories/1644437341?i=1644437622", "https://open.spotify.com/search/Hennessy%20Memories%20Tory%20Lanez"], ["Make Them Cry", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=uxNuuys19XE", "https://music.apple.com/fr/album/make-them-cry/6769568449?i=6769568456", "https://open.spotify.com/search/Make%20Them%20Cry%20Drake"], ["P.A.I.N", "Tory Lanez", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1c/6a/0a/1c6a0a2d-a614-33ff-e4fd-a2b1870f7771/20UMGIM22468.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=7DSKha3pcdA", "https://music.apple.com/fr/album/p-a-i-n/1506269876?i=1506270209", "https://open.spotify.com/search/P.A.I.N%20Tory%20Lanez"], ["War Hero", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=aTWq7cKHfOg", "https://music.apple.com/fr/album/war-hero/6842594048?i=6842594075", "https://open.spotify.com/search/War%20Hero%20Don%20Toliver"], ["Nightcrawler", "Travis Scott", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/87/78/7187786f-70af-fd36-fc7f-a4ba61b65d98/886445454987.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=rNr6X0_vmWM", "https://music.apple.com/fr/album/nightcrawler-feat-swae-lee-chief-keef/1456176981?i=1456177232", "https://open.spotify.com/search/Nightcrawler%20Travis%20Scott"]], "2026-12-24": [["Cheetah Print", "Drake et Sexyy Red", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/c0/e6/25c0e60b-5e99-58b2-6a52-821602141cce/26UMGIM63615.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=KtXb1jdVz8k", "https://music.apple.com/fr/album/cheetah-print/6769556940?i=6769557055", "https://open.spotify.com/search/Cheetah%20Print%20Drake%20Sexyy%20Red"], ["You Broke My Heart", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/97/1a/a3/971aa332-2c7d-947c-33ed-4635d41115a4/23UM1IM56239.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=zIaBTSGk1Po", "https://music.apple.com/fr/album/you-broke-my-heart/1716979097?i=1716979421", "https://open.spotify.com/search/You%20Broke%20My%20Heart%20Drake"], ["E85", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/e5/c6/e8e5c690-a958-622e-eb62-0dce6059300e/075679599360.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=VrLwRDOVQ6U", "https://music.apple.com/fr/album/e85/1871258329?i=1871258330", "https://open.spotify.com/search/E85%20Don%20Toliver"], ["Wat it feel lykë", "Yeat", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/3e/09/713e09f5-0c2a-90f2-7f5a-f84e98b90ff4/22UMGIM91368.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=lp-SRyuipAU", "https://music.apple.com/fr/album/wat-it-feel-lyk%C3%AB/1643750030?i=1643750389", "https://open.spotify.com/search/Wat%20it%20feel%20lyk%C3%AB%20Yeat"], ["Digital Dash", "Drake et Future", "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/4b/9c/db/4b9cdb40-effb-141c-aa20-9ebeabb1b97f/00602547616661.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=HDFOxsR0RoI", "https://music.apple.com/fr/album/digital-dash/1440842320?i=1440842655", "https://open.spotify.com/search/Digital%20Dash%20Drake%20Future"], ["War Hero", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=aTWq7cKHfOg", "https://music.apple.com/fr/album/war-hero/6842594048?i=6842594075", "https://open.spotify.com/search/War%20Hero%20Don%20Toliver"], ["Drake & 21 Savage - on BS [destxmido remix]", "Divinity", "https://i.ytimg.com/vi/daDfax13dR4/default.jpg", "https://music.youtube.com/watch?v=daDfax13dR4", null, null, ["On BS", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.apple.com/fr/album/on-bs/1652998965?i=1652999430", "https://open.spotify.com/search/On%20BS%20Drake%2021%20Savage"]], ["Plot Twist", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=-YNNQ_-G_hE", "https://music.apple.com/fr/album/plot-twist/6769568449?i=6769568609", "https://open.spotify.com/search/Plot%20Twist%20Drake"], ["MISS MY DAWG", "Yeat et Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/95/9e/e2/959ee283-8ef9-30d5-1422-595e08bc7517/26UM1IM20013.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=ZV-98M6SWDE", "https://music.apple.com/fr/album/miss-my-dawg/6813244843?i=6813244854", "https://open.spotify.com/search/MISS%20MY%20DAWG%20Yeat%20Drake"], ["Party With The Boys", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=W4Nkez5Caew", "https://music.apple.com/fr/album/party-with-the-boys/6842594048?i=6842594067", "https://open.spotify.com/search/Party%20With%20The%20Boys%20Don%20Toliver"], ["If I Had", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/15/3a/d1/153ad1fe-7884-a2e5-18be-750a21bd1af1/075679699893.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=VXftnCnVx_Q", "https://music.apple.com/fr/album/if-i-had-feat-charlie-wilson/1672446197?i=1672446557", "https://open.spotify.com/search/If%20I%20Had%20Don%20Toliver"], ["Tiramisu", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/e5/c6/e8e5c690-a958-622e-eb62-0dce6059300e/075679599360.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=_pqiY9FbWd8", "https://music.apple.com/fr/album/tiramisu/1871258329?i=1871258335", "https://open.spotify.com/search/Tiramisu%20Don%20Toliver"], ["Confident", "Justin Bieber", "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/74/2f/41742f85-6c76-0918-3153-e725e2ab05c4/13UAEIM36000.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=t4DyuBtNFrc", "https://music.apple.com/fr/album/confident-feat-chance-the-rapper/1440861853?i=1440861880", "https://open.spotify.com/search/Confident%20Justin%20Bieber"]], "2026-12-22": [["Highest In The Room", "Arya", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/12/41/64/12416453-238f-a5be-462d-2caabc35d8af/5061108282472.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=Eupm652LEcU", "https://music.apple.com/fr/album/highest-in-the-room/6780497353?i=6780497650", "https://open.spotify.com/search/Highest%20In%20The%20Room%20Arya", ["HIGHEST IN THE ROOM", "Travis Scott", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/30/5f/c4/305fc4b4-155d-8e67-7c7a-8eb35032fbcb/886448042792.jpg/200x200bb.jpg", "https://music.apple.com/fr/album/highest-in-the-room/1481874613?i=1481874619", "https://open.spotify.com/search/HIGHEST%20IN%20THE%20ROOM%20Travis%20Scott"]], ["Spin Bout U", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=qUfyX83py2E", "https://music.apple.com/fr/album/spin-bout-u/1652998965?i=1652999437", "https://open.spotify.com/search/Spin%20Bout%20U%20Drake%2021%20Savage"], ["N 2 Deep", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/11/36/38/1136384a-eebc-697a-c005-d890e41c0854/21UM1IM07518.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=rYf_-cmNqNs", "https://music.apple.com/fr/album/n-2-deep-feat-future/1584281467?i=1584281774", "https://open.spotify.com/search/N%202%20Deep%20Drake"], ["Party With The Boys", "Don Toliver", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=W4Nkez5Caew", "https://music.apple.com/fr/album/party-with-the-boys/6842594048?i=6842594067", "https://open.spotify.com/search/Party%20With%20The%20Boys%20Don%20Toliver"], ["Circo Loco", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=Yv0QHcalyGU", "https://music.apple.com/fr/album/circo-loco/1652998965?i=1652999442", "https://open.spotify.com/search/Circo%20Loco%20Drake%2021%20Savage"], ["Outside Tweaking", "Drake et Stunna Sandy", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/c0/e6/25c0e60b-5e99-58b2-6a52-821602141cce/26UMGIM63615.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=49scguXyhC4", "https://music.apple.com/fr/album/outside-tweaking/6769556940?i=6769557054", "https://open.spotify.com/search/Outside%20Tweaking%20Drake%20Stunna%20Sandy"], ["Another Late Night", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/21/50/ee/2150ee84-62c3-4190-7dfa-da30abd98ac8/23UM1IM09862.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=CtgYuXfi_bQ", "https://music.apple.com/fr/album/another-late-night-feat-lil-yachty/1710685602?i=1710685970", "https://open.spotify.com/search/Another%20Late%20Night%20Drake"], ["Hot (Remix)", "Young Thug", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e0/a5/35/e0a53578-a18d-44aa-d4a1-418daf2ac711/075679829153.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=BHep3SgCplM", "https://music.apple.com/fr/album/hot-remix-feat-gunna-and-travis-scott/1492389435?i=1492389442", "https://open.spotify.com/search/Hot%20%28Remix%29%20Young%20Thug"], ["Pussy & Millions", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=4fS2j9twl7E", "https://music.apple.com/fr/album/p-y-millions-feat-travis-scott/1652998965?i=1652999444", "https://open.spotify.com/search/Pussy%20%26%20Millions%20Drake%2021%20Savage"], ["Dust", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=spjUd9KtIbo", "https://music.apple.com/fr/album/dust/6769568449?i=6769568594", "https://open.spotify.com/search/Dust%20Drake"], ["Solid", "Young Stoner Life, Young Thug et Gunna", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f0/d4/32/f0d43217-76dd-a51a-38a9-d9140beaabb2/810043685498.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=igpHMXzXJE0", "https://music.apple.com/fr/album/solid-feat-drake/1564367123?i=1564367290", "https://open.spotify.com/search/Solid%20Young%20Stoner%20Life%20Young%20Thug"], ["Never Recover", "Lil Baby, Gunna et Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/e0/6e/7c/e06e7c84-345e-3617-7108-cda9ca9ccc68/18UMGIM62579.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=nWlxx6OD-cs", "https://music.apple.com/fr/album/never-recover/1437955279?i=1437955727", "https://open.spotify.com/search/Never%20Recover%20Lil%20Baby%20Gunna"], ["ILoveUIHateU", "Playboi Carti", "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ba/1e/05/ba1e058e-5637-e53c-563c-f5b9a1a6c344/20UM1IM18331.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=mAxEIsWJ2xA", "https://music.apple.com/fr/album/iloveuihateu/1546163603?i=1546163993", "https://open.spotify.com/search/ILoveUIHateU%20Playboi%20Carti"], ["FOREVER", "Khali", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/49/ed/a049ed0a-aeba-1239-5819-41d76b2f313b/198887599684_cover.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=374U5pmr5XI", "https://music.apple.com/fr/album/forever/6787926840?i=6787926853", "https://open.spotify.com/search/FOREVER%20Khali"], ["Hoe Phase", "Drake", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/c0/e6/25c0e60b-5e99-58b2-6a52-821602141cce/26UMGIM63615.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=wrDxh0CH2js", "https://music.apple.com/fr/album/hoe-phase/6769556940?i=6769556949", "https://open.spotify.com/search/Hoe%20Phase%20Drake"], ["Major Distribution", "Drake et 21 Savage", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/c7/00/3f/c7003f83-3a43-1201-4aec-41be71ba64c5/22UM1IM29131.rgb.jpg/200x200bb.jpg", "https://music.youtube.com/watch?v=b-UsFrol25Y", "https://music.apple.com/fr/album/major-distribution/1652998965?i=1652999424", "https://open.spotify.com/search/Major%20Distribution%20Drake%2021%20Savage"], ["SKELETONS (Chase B + Mike Dean + ANTHXNY LDN Extended Intro)", "Travis Scott", "https://i.ytimg.com/vi/p5SDeNhI4QU/default.jpg", "https://music.youtube.com/watch?v=p5SDeNhI4QU", null, null, ["SKELETONS", "Travis Scott", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/30/66/90/306690d4-2a29-402e-e406-6b319ce7731a/886447227169.jpg/200x200bb.jpg", "https://music.apple.com/fr/album/skeletons/1421241217?i=1421243024", "https://open.spotify.com/search/SKELETONS%20Travis%20Scott"]]]};
+const PF=['YouTube Music','Apple Music','Spotify'];let pf=0,tout=false;
+function playlist(x){const p=PLAYLISTS[x.date];if(!p)return'';const v=tout?p:p.slice(0,6);
+  return`<section class="bloc" id="pl"><h3>${L('La playlist')}</h3><p class="i">${p.length} ${L("sons, dans l'ordre de ma séance")}</p><div class="vc">${PF.map((n,i)=>`<button data-pf="${i}" aria-pressed="${pf===i}">${n}</button>`).join('')}</div><ul>${v.map(([t,a,c,y,m,z,o])=>{const u=[y,m,z];if(pf&&o){[t,a,c]=o;u[1]=o[3];u[2]=o[4]}return`<li><a class="so" href="${u[pf]||u[0]}" target="_blank" rel="noopener"><img src="${c}" alt="" loading="lazy" width="48" height="48"><span><b>${t}</b><span class="s">${a}${u[pf]?'':' · '+L('seulement sur YouTube Music')}</span></span></a></li>`}).join('')}</ul>${tout||p.length<=6?'':`<div class="r"><button class="tl" data-tout>${L('Voir les')} ${p.length} ${L('sons')}</button></div>`}</section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#pl button');if(!b)return;b.dataset.pf?pf=+b.dataset.pf:tout=true;id('pl').outerHTML=playlist(SEANCES[vue])});
+const TYPES=[['push','Push'],['pull','Pull'],['legs','Legs'],['upper','Upper']],dernier=k=>SEANCES.find(y=>y.type===k);
+let vue=Math.max(0,SEUL?SEANCES.findIndex(y=>y.date===SEUL):SEANCES.indexOf(dernier(new URLSearchParams(location.search).get('s'))));
+function tete(x,T){return`<div class="sh"><h2>${L(x.titre)}</h2>${x.faite?`<p class="ok">${CO}${L('Faite')} ${lang==='en'?jour(x.date).replace(/^(Yesterday|Today)/,m=>m.toLowerCase()):jour(x.date).toLowerCase()}</p>`:''}<p class="d">${longue(x.date)}${x.lieu?` · ${x.lieu}`:""} · ${duree(T.at(-1).fin)} ${L('avec les étirements')}</p>${x.mot?`<p class="d">${L(x.mot)}</p>`:''}<p class="b"><b>${L('Objectif :')}</b> ${L(x.but)}</p>
+  <div class="go">${enRoute()?`<span>${L('Commencé vers')} ${heure(depart.t)}</span><button class="z" data-go="0">${L('remettre à zéro')}</button>`:`<button class="btn" data-go="1">${L('Je commence')}</button>`}</div>
+  ${moi?`<div class="en"><span>${L('Ton énergie')}</span>${['À plat','Normal','En forme'].map((t,i)=>`<button data-f="${i}" aria-pressed="${moi.forme===i}">${L(t)}</button>`).join('')}</div>`:''}</div>`}
+const pied=()=>`<div class="pied"><div class="ex"><button data-e="envoi">${L('Envoyer la séance')}</button><button data-e="copie">${L('Copier la séance')}</button></div>${moi?`<p>${L('Les charges « Pour toi » sont calculées avec ton poids et ton niveau. C\'est une estimation. Si la première série est trop dure, tu baisses. Si tu as un doute sur un mouvement, demande à un coach de ta salle.')}</p>`:''}<button class="re">${L('Changer mon poids ou mon niveau')}</button></div>`;
+// Un jour sans salle : une ligne en haut, puis les dernières séances
+function motDuJour(){const n=new Date(),d=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),t=SEANCES.some(x=>x.date===d)?'':JOURS[d]||(n.getDay()===6?'repos':''),m=id('mj');
+  m.hidden=!t;if(t)m.innerHTML=`${L("Aujourd'hui, "+t+'.')} <span>${L('Voilà mes dernières séances.')}</span>`}
+// Le basket : pas encore de séance publique, la case porte la date du dernier basket (JOURS)
+let bk=false;const jb=Object.keys(JOURS).filter(d=>JOURS[d]==='basket'&&d<=new Date().toLocaleDateString('sv')).sort().pop();
+function tuiles(x){if(SEUL){id('types').style.display='block';id('types').innerHTML=`<a class="tt" href="../">${L('Toutes mes séances')}</a>`;return}id('types').innerHTML=TYPES.map(([k,n])=>{const y=dernier(k);return`<button data-i="${SEANCES.indexOf(y)}" aria-pressed="${y===x}"><b>${n}${y.faite?CO:''}</b>${jour(y.date)}</button>`}).join('')+`<button class="bk" data-i="b" aria-pressed="${bk}"><b>${L('Basket')}</b>${jb?jour(jb)+' · ':''}Coming soon</button>`}
+function basket(){bk=true;motDuJour();tuiles();id('seance').innerHTML=`<div class="sh"><h2>${L('Basket')}</h2>${jb?`<p class="d">${longue(jb)}</p>`:''}</div><div class="pr bt"><span class="bs">Coming soon</span><h3>${L("Avant de jouer")}</h3><p>${L("Mes échauffements, et ce que je me dis avant un match.")}</p></div><div class="pr"><h3>${L("Viens game avec moi")}</h3><p>${L("La Monday League, c'est ma ligue de basket à Paris. On joue toutes les semaines.")}</p><a href="https://mondayleaguebasketball.vercel.app" target="_blank" rel="noopener">${L("Rejoindre la Monday League")}</a></div>`}
+function montre(i){vue=i;motDuJour();const x=SEANCES[i],T=temps(x);
+  bk=false;tuiles(x);
+  id('seance').innerHTML=tete(x,T)+x.blocs.map((b,i)=>bloc(x,b,i,T)).join('')+playlist(x)+pied()}
+id('types').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.i==='b'?basket():montre(+b.dataset.i)};
+if(!KIT&&!HUB)id('mention').textContent="Version de démonstration : ton e-mail n'est ni envoyé ni gardé. Ton poids et ton niveau restent sur ton téléphone.";
+$('[data-t]').forEach(e=>e.dataset.t=e.textContent);
+function langue(l){lang=l;document.documentElement.lang=l;document.title=L('Entraîne-toi avec moi');
+  id('h').textContent=L('Entraîne-toi avec moi');
+  $('[data-t]').forEach(e=>e.textContent=L(e.dataset.t));$('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));bk?basket():montre(vue)}
+$('.lg button').forEach(b=>b.onclick=()=>langue(b.dataset.l));
+langue(lang==='en'?'en':'fr');
+
+// La séance en texte : presse-papiers ou fichier .md
+function texte(){const x=SEANCES[vue],T=temps(x);return[`# ${L(x.titre)}`,`${longue(x.date)}${x.lieu?` · ${x.lieu}`:""} · ${duree(T.at(-1).fin)} ${L('avec les étirements')}`,...(x.mot?[L(x.mot)]:[]),`${L('Objectif :')} ${L(x.but)}`,...x.blocs.map((b,i)=>{if(moi)moi.tractions=b.nom==='Tractions lestées';
+  return[`## ${L(b.nom)} (${sousTitre(b,T[i])})`,'',...b.exos.map(e=>{const[n,c,s='',m='']=tours(b,e),t=aToi(n,s,m);return`- ${L(n)}${c?' : '+L(c):''}${[s,m].filter(Boolean).map(y=>', '+L(y)).join('')}${t?`, **${L('Pour toi')} : ${t}**`:''}`}),...(b.repos?['',`${L('Repos')} : ${b.repos.map(y=>{const[s,q]=[].concat(y);return repos(s)+(q?' '+L(q):'')}).join(', ')}`]:[]),'',`→ ${duree(T[i].fin)}`].join('\n')}),...(location.protocol==='https:'?[location.origin+location.pathname]:[])].join('\n\n')+'\n'}
+async function copie(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}}
+async function exporte(b){const dit=(t,q)=>{b.textContent=L(t);setTimeout(()=>b.textContent=L(q),2000)};
+  if(b.dataset.e==='copie'){await copie(texte());return dit('Copié','Copier la séance')}
+  const url=SEUL?location.origin+location.pathname:location.origin+location.pathname.replace(/[^/]*$/,'')+SEANCES[vue].date+'/';
+  if(navigator.share){try{await navigator.share({title:L('Entraîne-toi avec moi'),url})}catch{}return}
+  await copie(url);dit('Lien copié','Envoyer la séance')}
+
+
+// Le questionnaire
+// Sans formulaire Kit : démonstration, l'email n'est ni envoyé ni gardé
+{const A=id('a'),S=id('s'),M=document.querySelector('main'),F=document.querySelector('.q'),er=id('er');let vu=null;
+  if(!DEMO)try{vu=JSON.parse(localStorage.getItem('twm'))}catch{}
+  const affiche=(form,va)=>{A.hidden=!form;document.querySelector('.hero').classList.toggle('court',!form);S.hidden=M.hidden=form;document.querySelector('.hero .btn').href=form?'#a':'#s';if(va)(form?A:S).scrollIntoView()};
+  const choix=q=>[...document.querySelectorAll(`[data-q=${q}] button`)].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  const adapte=r=>{moi=r&&r.kg&&r.niv>=0?{kg:r.kg,niv:r.niv,forme:r.forme<0?1:r.forme}:null;id('cm').hidden=true;id('mention').dataset.t='Ton poids et ton niveau restent sur ton téléphone.';id('mention').textContent=L(id('mention').dataset.t);montre(vue)};
+  const erreur=(t,c)=>{er.textContent=L(t);er.hidden=false;c?.focus()};
+  $('.ch button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b&&!on))});
+  id('seance').addEventListener('click',e=>{if(e.target.closest('.re')){if(vu){id('kg').value=vu.kg||'';document.querySelectorAll('[data-q=niv] button').forEach((b,i)=>b.setAttribute('aria-pressed',i===vu.niv))}affiche(true,true)}});
+  F.onsubmit=async e=>{e.preventDefault();er.hidden=true;const kg=+id('kg').value.replace(',','.'),mail=id('mail'),B=F.querySelector('.btn');
+    if(id('kg').value&&!(kg>=35&&kg<=200))return erreur('Mets un poids entre 35 et 200 kg, ou laisse la case vide.',id('kg'));
+    if(kg&&choix('niv')<0)return erreur('Choisis aussi ton niveau, ou laisse le poids vide.');
+    if(!kg&&choix('niv')>=0)return erreur('Mets aussi ton poids, ou ne choisis pas de niveau.',id('kg'));
+    if(!vu&&!(mail.value=mail.value.trim(),mail.checkValidity()))return erreur("Il me faut ton e-mail pour t'ouvrir les séances. Vérifie qu'il est bien écrit.",mail);
+    if(!vu&&(KIT||HUB)){B.disabled=true;try{const r=await fetch(`https://app.kit.com/forms/${KIT}/subscriptions`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify(KIT?{email_address:mail.value}:{email:mail.value,quand:new Date().toISOString(),langue:lang})}),d=await r.json();
+      if(KIT?d.status!=='success':!d.ok)throw 0}catch{B.disabled=false;return erreur("Ça n'a pas marché. Réessaie dans une minute.")}B.disabled=false}
+    vu={kg,niv:choix('niv'),forme:-1};try{localStorage.setItem('twm',JSON.stringify({kg:vu.kg,niv:vu.niv,forme:-1}))}catch{}
+    adapte(vu);affiche(false,true)};
+  if(vu)adapte(vu);affiche(!vu)}
+
+// Minuteur de repos
+let fin,tic,cache;const m=id('min'),o=m.querySelector('strong');
+function stop(){clearInterval(tic);clearTimeout(cache);m.classList.remove('on','fin')}
+function tick(){const r=Math.max(0,Math.ceil((fin-Date.now())/1000));o.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+  if(!r){clearInterval(tic);o.textContent=L("C'est reparti");if(navigator.vibrate)navigator.vibrate(300);m.classList.add('fin');cache=setTimeout(stop,12000)}}
+m.onclick=()=>{if(m.classList.contains('fin'))stop()};
+id('seance').onclick=e=>{const g=e.target.closest('[data-go]');if(g){if(+g.dataset.go){depart={s:SEANCES[vue].date,t:cinq(Date.now()/6e4)*6e4};allume()}else{depart=null;garde=false;eveil?.release?.()}try{localStorage.setItem('twm-go',JSON.stringify(depart))}catch{}return montre(vue)}
+  const en=e.target.closest('[data-f]');if(en){moi.forme=+en.dataset.f;return montre(vue)}
+  const x=e.target.closest('[data-e]');if(x)return exporte(x);const v=e.target.closest('.v');if(v)return ouvre(v);const j=e.target.closest('[data-j]');if(j)return video(j.closest('li'),j.closest('li').querySelector('.v').dataset.v,+j.dataset.j);const b=e.target.closest('.t');if(!b)return;stop();allume();fin=Date.now()+b.dataset.s*1000;m.classList.add('on');tick();tic=setInterval(tick,250)};
+m.querySelector('button').onclick=stop;
+</script></body></html>

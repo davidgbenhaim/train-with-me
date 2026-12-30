@@ -6,6 +6,37 @@
    min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
 const SEANCES = [
   {
+    date: "2026-12-30",
+    type: "pull",
+    titre: "Dos et biceps",
+    but: "retrouver 7 tractions avec 15 kg de lest, après 16 jours sans.",
+    blocs: [
+      { nom: "Échauffement", min: 10, exos: [
+        ["Écartés à l'élastique", "1 × 15"],
+        ["Rotations externes", "12 par côté"],
+        ["Tractions scapulaires", "1 × 8"],
+        ["Montée en charge aux tractions", "5, 3", "", "À vide, puis 7,5 kg"] ] },
+      { nom: "Tractions lestées", n: "5 séries", min: 17, repos: [[180, "séries lourdes"], [120, "séries de volume"]], exos: [
+        ["Séries lourdes", "2 × 7", "La 2e à 15 kg si la 1re vole", "Prévu : 12,5 à 15 kg"],
+        ["Séries de volume", "3 × 8", "", "Prévu : 5 kg"],
+        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
+      { nom: "Circuit", n: "3 tours", min: 12, repos: [75], exos: [
+        ["Tirage vertical", "10 à 12", "", "Prévu : 65 kg"],
+        ["Rowing, poitrine appuyée", "10", "Tiens 1 s en fin de mouvement", "Prévu : 52,5 kg"],
+        ["Abdos du bas", ""] ] },
+      { nom: "Triset", n: "3 tours", min: 11, repos: [60], exos: [
+        ["Curl incliné", "10 à 12", "Descends en 2 s. La dernière à l'échec, proprement", "Prévu : 14 kg"],
+        ["Oiseau", "15", "", "Prévu : 6 kg"],
+        ["Curl marteau", "12", "", "Prévu : 14 kg"] ] },
+      { nom: "S'il reste du temps", n: "2 tours", min: 4, facultatif: true, exos: [
+        ["Élévations latérales à la poulie", "15"] ] },
+      { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
+        ["Mollets, hanches, dorsaux", "30 à 45 s"],
+        ["Open book", "8 par côté"],
+        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
+    ]
+  },
+  {
     date: "2026-12-29",
     type: "push",
     titre: "Pecs, épaules et triceps",
@@ -24,8 +55,8 @@ const SEANCES = [
         ["Élévations latérales, haltères", "15", "Zéro élan. La dernière en dégressive", "Prévu : 14 kg"],
         ["Abdos du haut", ""] ] },
       { nom: "Circuit triceps", n: "3 tours", min: 14, repos: [45], exos: [
-        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg"],
-        ["Triceps à la poulie, corde", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg"],
+        ["Dips lestés", "10", "Buste penché, coudes serrés", "Prévu : 6 kg", "Fait : 6 kg, sans lest, puis 6 kg"],
+        ["Triceps à la poulie, corde", "15", "La dernière à l'échec, proprement", "Prévu : 17,5 kg", "Fait : 17,5, 15 et 15 kg"],
         ["Abdos du haut", ""] ] },
       { nom: "S'il reste du temps", n: "2 tours", min: 7, facultatif: true, exos: [
         ["Élévations latérales à la poulie", "15"],
@@ -91,37 +122,6 @@ const SEANCES = [
       { nom: "Étirements", min: 14, note: "à ne pas sauter", exos: [
         ["Ischios, quadriceps, fessiers", "30 à 45 s"],
         ["Mollets, hanches, bandelette", "30 à 45 s"],
-        ["Open book", "8 par côté"],
-        ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
-    ]
-  },
-  {
-    faite: true,
-    date: "2026-12-14",
-    type: "pull",
-    titre: "Dos et biceps",
-    but: "7 tractions avec 15 kg de lest, deux fois.",
-    blocs: [
-      { nom: "Échauffement", min: 12, exos: [
-        ["Écartés à l'élastique", "1 × 15"],
-        ["Rotations externes", "12 par côté"],
-        ["Tractions scapulaires", "1 × 8"],
-        ["Montée en charge aux tractions", "5, 3, 2", "", "À vide, puis 7,5 et 12,5 kg"] ] },
-      { nom: "Tractions lestées", n: "5 séries", min: 18, repos: [[180, "séries lourdes"], [120, "séries de volume"]], exos: [
-        ["Séries lourdes", "2 × 5 à 7", "", "Prévu : 15 kg"],
-        ["Séries de volume", "3 × 8", "", "Prévu : 5 kg"],
-        ["Face pull léger", "3 × 15", "Pendant les repos"] ] },
-      { nom: "Circuit", n: "3 tours", min: 13, repos: [75], exos: [
-        ["Tirage vertical", "10 à 12", "", "Prévu : 65 kg"],
-        ["Rowing, poitrine appuyée", "10", "Tiens 1 s en fin de mouvement", "Prévu : 52,5 kg"],
-        ["Abdos du haut", ""] ] },
-      { nom: "Triset", n: "3 tours", min: 12, repos: [60], exos: [
-        ["Curl incliné", "8 à 10", "Descends en 2 s", "Prévu : 14 kg"],
-        ["Oiseau", "15", "", "Prévu : 6 kg"],
-        ["Élévations latérales, haltères", "12 à 15", "La dernière à l'échec, proprement", "Prévu : 12 kg"] ] },
-      { nom: "Étirements", min: 15, note: "à ne pas sauter", exos: [
-        ["Ischios, quadriceps, fessiers", "30 à 45 s"],
-        ["Mollets, hanches, dorsaux", "30 à 45 s"],
         ["Open book", "8 par côté"],
         ["Suspension à la barre", "30 à 45 s", "Je finis par ça"] ] }
     ]
@@ -220,7 +220,8 @@ const EN = {
   "retrouver 90 kg au développé couché, deux séries de 5, après 11 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 11 days away from it.",
   "trois séries lourdes au squat, puis deux séries plus longues, propres et rapides.": "three heavy squat sets, then two longer ones, clean and fast.", "À vide, puis 60 et 80 kg": "Empty bar, then 60 and 80 kg", "Je fais léger, j'ai basket le lendemain.": "Keeping it light, I've got basketball the next day.",
   "Après les squats": "After the squats",
-  "retrouver 90 kg au développé couché, deux séries de 5, après 19 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 19 days away from it."
+  "retrouver 90 kg au développé couché, deux séries de 5, après 19 jours sans.": "get back to 90 kg on the bench, two sets of 5, after 19 days away from it.",
+  "retrouver 7 tractions avec 15 kg de lest, après 16 jours sans.": "get back to 7 pull-ups with 15 kg added, after 16 days away from them.", "La 2e à 15 kg si la 1re vole": "15 kg on the second if the first one flies", "Descends en 2 s. La dernière à l'échec, proprement": "Lower for 2 s. Last set to failure, clean form", "Curl marteau": "Hammer curl", "Fait : 6 kg, sans lest, puis 6 kg": "Done: 6 kg, bodyweight, then 6 kg", "Fait : 17,5, 15 et 15 kg": "Done: 17.5, 15 and 15 kg"
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Instrument+Sans:wght@400..700&display=swap">
