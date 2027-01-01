@@ -6,26 +6,25 @@
    min : la durée réelle du bloc. La page arrondit tout à 5 minutes. mot : une phrase à moi, facultative. */
 const SEANCES = [
   {
+    faite: true,
     date: "2027-01-01",
     type: "legs",
     titre: "Jambes",
+    lieu: "Ken Club",
     but: "deux séries lourdes au squat, puis deux plus longues, propres et rapides.",
     blocs: [
       { nom: "Échauffement", min: 10, exos: [
         ["Rouleau : quadriceps, fessiers, dorsaux", "2 min"],
         ["Mobilité des chevilles, genou au mur", "10 par côté"],
         ["Montée en charge au squat", "10, 5, 3, 1", "", "À vide, puis 60, 80 et 90 kg"] ] },
-      { nom: "Squat", min: 17, repos: [[180, "entre les séries"]], exos: [
-        ["Séries lourdes", "2 × 4", "", "Prévu : 100 kg"],
-        ["Séries de volume", "2 × 6", "", "Prévu : 85 kg"],
+      { nom: "Squat", min: 20, repos: [[180, "entre les séries"]], exos: [
+        ["Séries lourdes", "2 × 4", "", "Fait : 100 kg"],
+        ["Séries de volume", "2 × 6", "", "Fait : 85 kg"],
         ["Sauts", "", "Après les squats"] ] },
-      { nom: "Superset", n: "2 tours", min: 10, repos: [75], exos: [
-        ["Soulevé de terre roumain", "6", "", "Prévu : 60 kg"],
-        ["Presse", "10", "Bassin collé au dossier", "Prévu : 120 kg"] ] },
-      { nom: "Circuit", n: "3 tours", min: 12, repos: [60], exos: [
-        ["Leg curl", "10", "Sur 2 tours", "Prévu : 45 kg"],
-        ["Abdos du haut", ""],
-        ["Gainage", "40 s"] ] },
+      { nom: "Superset", n: "3 tours", min: 15, repos: [75], exos: [
+        ["Soulevé de terre roumain", "10", "", "Fait : 70 kg"],
+        ["Presse", "10", "Bassin collé au dossier", "Fait : 120 kg"],
+        ["Mollets à la presse", "15", "", "Fait : 120 kg"] ] },
       { nom: "Étirements", min: 10, note: "à ne pas sauter", exos: [
         ["Ischios, quadriceps, fessiers", "30 à 45 s"],
         ["Mollets, hanches, bandelette", "30 à 45 s"],
